@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arena do Conhecimento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: arena de e-sports para estudantes adolescentes e adultos — energia sem infantilizar
+   IDEA: a tela do jogo é um placar de torneio online: códigos de sala, HUD, ranking e pódio
+   PICTURE: emblema hexagonal com raio e órbitas; no jogo, o próprio cartão da pergunta
+   COLOUR and TYPE: noite azul-escura, azul e roxo em gradiente, amarelo como destaque; Chakra Petch + Inter
+   LAYOUT: telas únicas por papel (início, professor, aluno), botões grandes, empilha abaixo de 600px */
+:root{--bg:#0a0c1d;--card:#161a3a;--card2:#11143a;--in:#0d1030;--line:#2a3163;--ink:#eef1ff;--mut:#a7aed8;--blue:#3b82f6;--blue2:#60a5fa;--pur:#7c3aed;--pur2:#a78bfa;--yel:#facc15;--ok:#22c55e;--bad:#ef4444;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1100px 600px at 85% -10%,#2a1a6b66,transparent 60%),radial-gradient(900px 520px at -10% 25%,#1d3b8a44,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.disp{font-family:"Chakra Petch",Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance;font-weight:700}
+h1{font-size:clamp(36px,6vw,58px)}h2{font-size:clamp(24px,3.2vw,32px)}h3{font-size:20px}
+p{margin:0 0 10px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{position:sticky;top:0;z-index:20;background:#0a0c1dd9;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Chakra Petch";font-weight:700;font-size:19px;color:var(--ink);background:none;border:0;cursor:pointer;padding:0;min-height:44px}
+.brand svg{width:34px;height:34px;flex:none}
+.top .sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 16px Inter,sans-serif;cursor:pointer;transition:transform .12s,border-color .2s,filter .2s;text-align:center}
+.btn:hover{border-color:var(--blue2);filter:brightness(1.08)}.btn:active{transform:scale(.97)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.opt:focus-visible,.as:focus-visible,.avbtn:focus-visible,.tabs button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.btn.pri{background:linear-gradient(135deg,var(--blue),var(--pur));border-color:transparent}
+.btn.yel{background:var(--yel);color:#1a1300;border-color:transparent}
+.btn.ghost{background:transparent}
+.btn.sm{min-height:44px;padding:0 14px;font-size:14px}
+.btn.big{min-height:62px;font-size:18px;padding:0 26px;border-radius:16px}
+.btn.danger{border-color:#7f1d1d;color:#fca5a5}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.view{display:none;padding:32px 0 72px}.view.on{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.card{background:linear-gradient(180deg,#1a1f47,#14183a);border:1px solid var(--line);border-radius:18px;padding:22px}
+.mut{color:var(--mut)}.small{font-size:14px}.err{color:#fca5a5;font-weight:600;min-height:1.4em;margin:6px 0}
+label{display:block;font-weight:600;margin:0 0 6px;font-size:15px}
+input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--in);color:var(--ink);font:16px Inter,sans-serif}
+textarea{min-height:88px;resize:vertical}
+.field{margin-bottom:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.between{justify-content:space-between}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.chk{display:flex;flex-wrap:wrap;gap:8px}
+.chk label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-weight:500;margin:0;background:var(--in)}
+.chk input{width:18px;height:18px;min-height:0;accent-color:var(--yel);margin:0}
+.chk label:has(input:checked){border-color:var(--yel);background:#2a2410}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;background:#232a5c;color:#c7d2fe;white-space:nowrap}
+.pill.y{background:#3a3110;color:var(--yel)}.pill.g{background:#0f3a24;color:#86efac}.pill.r{background:#3f1515;color:#fca5a5}.pill.p{background:#2e1d5e;color:#c4b5fd}
+/* início */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center;padding:8px 0 40px}
+.lead{font-size:19px;color:var(--mut);max-width:32em;margin:18px 0 26px}
+.slogan{color:var(--yel);font-family:"Chakra Petch";font-weight:600;font-size:clamp(18px,2.2vw,22px);margin-top:12px}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:540px}
+.codebox{display:flex;gap:8px;margin-top:14px;max-width:540px}
+.codein{font-family:"Chakra Petch",monospace;font-size:20px;letter-spacing:.2em;text-transform:uppercase;text-align:center}
+.emblem{position:relative;width:100%;max-width:440px;aspect-ratio:1;margin:0 auto}
+.emblem svg{width:100%;height:100%;display:block}
+.orbit{transform-box:view-box;transform-origin:50% 50%;animation:spin 50s linear infinite}
+.orbit2{transform-box:view-box;transform-origin:50% 50%;animation:spin 70s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chip{position:absolute;padding:8px 12px;border-radius:12px;background:#151a40ee;border:1px solid var(--line);font:600 14px "Chakra Petch";white-space:nowrap;box-shadow:0 10px 30px #0008}
+.chip b{color:var(--yel)}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.cat{position:relative;overflow:hidden}
+.cat .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:14px}
+.cat .ic svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.steps .n{font:700 34px "Chakra Petch";color:var(--yel)}
+.sect{margin-top:48px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-size:14px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.emblem{max-width:280px;order:-1}.cats,.steps{grid-template-columns:1fr}}
+@media(max-width:480px){.cta{grid-template-columns:1fr}.chip{display:none}}
+/* professor */
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:0 0 24px}
+.tabs button{background:none;border:0;color:var(--mut);font:600 16px Inter,sans-serif;padding:10px 16px;min-height:48px;border-bottom:3px solid transparent;cursor:pointer}
+.tabs button.on{color:var(--ink);border-color:var(--yel)}
+.code{font:700 22px "Chakra Petch";letter-spacing:.15em;color:var(--yel)}
+.bigcode{font:700 clamp(36px,6vw,56px) "Chakra Petch";letter-spacing:.18em;color:var(--yel);line-height:1}
+.live{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;margin-top:16px}
+@media(max-width:860px){.live{grid-template-columns:1fr}}
+.plist{display:grid;gap:6px;max-height:520px;overflow:auto}
+.pl{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--card2)}
+.pl .nm{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:50%;background:#475569;flex:none}.dot.on{background:var(--ok);box-shadow:0 0 0 4px #22c55e33}
+.rk{display:grid;grid-template-columns:34px 40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--card2);margin-bottom:6px;border:1px solid transparent}
+.rk .pos{font:700 18px "Chakra Petch";text-align:center;color:var(--mut)}
+.rk.r1{border-color:#facc1588}.rk.r1 .pos{color:var(--yel)}.rk.r2 .pos{color:#cbd5e1}.rk.r3 .pos{color:#f59e0b}
+.rk.me{background:#272063;border-color:var(--pur2)}
+.rk .sc{font:700 18px "Chakra Petch";white-space:nowrap;text-align:right}
+.rk .sub{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk.up{animation:up .8s ease}
+@keyframes up{0%{background:#3a3110;transform:translateY(8px)}100%{background:var(--card2)}}
+.qitem{display:grid;gap:8px}
+.qitem .t{font-weight:600}
+.qthumb{max-height:70px;border-radius:8px}
+.nqlist{display:grid;gap:6px;max-height:360px;overflow:auto;padding:4px}
+.nqlist label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--card2);font-weight:500;margin:0;cursor:pointer;border:1px solid transparent}
+.nqlist label:has(input:checked){border-color:var(--yel)}
+.nqlist input{width:18px;height:18px;min-height:0;margin-top:3px;flex:none;accent-color:var(--yel)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+/* aluno */
+.avgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+@media(max-width:480px){.avgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.avbtn{background:var(--in);border:2px solid var(--line);border-radius:14px;padding:8px;cursor:pointer;display:grid;place-items:center;min-height:64px}
+.avbtn.on{border-color:var(--yel);background:#2a2410}
+.av{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--a),var(--b));flex:none;box-shadow:inset 0 -3px 0 #0003;color:#fff;font:700 18px "Chakra Petch"}
+.av svg{width:58%;height:58%;fill:#fff}
+.av.lg{width:72px;height:72px;border-radius:20px;font-size:30px}
+.av.team{--a:#3b82f6;--b:#7c3aed}
+.hud{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.hud .who{display:flex;align-items:center;gap:12px;flex:1 1 260px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:8px 14px}
+.hud .who b{display:block;font-size:17px}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:8px 16px;text-align:center;flex:1 1 100px}
+.stat b{display:block;font:700 24px "Chakra Petch";line-height:1.1}
+.stat span{font-size:13px;color:var(--mut)}
+.qcard{max-width:880px;margin:20px auto 0}
+.tm{display:flex;align-items:center;gap:10px;margin-top:14px}
+.timer{flex:1;height:10px;background:var(--in);border-radius:99px;overflow:hidden}
+.timer i{display:block;height:100%;background:linear-gradient(90deg,var(--yel),var(--blue));transition:width .2s linear}
+.timer.low i{background:var(--bad)}
+.tsec{font:700 18px "Chakra Petch";min-width:3.2em;text-align:right;white-space:nowrap}
+.qtext{font-size:clamp(20px,2.5vw,25px);font-weight:600;margin:16px 0 20px;line-height:1.35;white-space:pre-line}
+.qimg{display:block;max-width:100%;max-height:300px;border-radius:14px;margin:14px auto 0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt,.as{display:flex;gap:14px;align-items:center;text-align:left;min-height:68px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card2);color:var(--ink);font:500 17px Inter,sans-serif;cursor:pointer;transition:border-color .15s,transform .1s;width:100%}
+.opt .l{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font:700 18px "Chakra Petch";background:#232a5c}
+.opt:hover:not([disabled]),.as:hover{border-color:var(--blue2)}
+.opt.ok{border-color:var(--ok);background:#0f3a24}.opt.ok .l{background:var(--ok)}
+.opt.bad{border-color:var(--bad);background:#3f1515}.opt.bad .l{background:var(--bad)}
+.opt[disabled]{cursor:default}
+.vf .opt{justify-content:center;font:700 22px "Chakra Petch";min-height:90px}
+.assoc{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.assoc h4{margin:0 0 8px;color:var(--mut);font-size:14px;font-weight:600}
+.assoc .col{display:grid;gap:8px;align-content:start}
+.as{min-height:56px;font-size:16px}
+.as.sel{border-color:var(--yel);background:#2a2410}
+.as .bd{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font:700 15px "Chakra Petch";background:#232a5c;color:var(--mut)}
+.as.pr .bd{background:var(--pur);color:#fff}
+.arev{display:grid;gap:8px}
+.arev div{padding:10px 14px;border-radius:12px;background:var(--card2);border-left:4px solid var(--ok)}
+.arev div.x{border-color:var(--bad)}
+@media(max-width:600px){.opts,.assoc{grid-template-columns:1fr}}
+.fb{position:relative;margin-top:18px;padding:20px;border-radius:16px}
+.fb.ok{background:#0f3a24;border:1px solid #166534;animation:pop .5s ease}
+.fb.bad{background:#3a1414;border:1px solid #7f1d1d;animation:shake .4s ease}
+.fbh{font-size:28px;margin-bottom:8px}
+.float{position:absolute;right:20px;top:14px;font:700 30px "Chakra Petch";color:var(--yel);animation:rise 1.2s ease forwards}
+@keyframes pop{0%{transform:scale(.92);opacity:0}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes rise{0%{opacity:0;transform:translateY(14px)}30%{opacity:1}100%{opacity:1;transform:translateY(-6px)}}
+.center{text-align:center}
+.pulse{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+/* pódio */
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:12px;max-width:640px;margin:24px auto 8px}
+.pod{display:grid;justify-items:center;gap:6px;text-align:center}
+.pod .pn{font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod .ps{font:600 16px "Chakra Petch";color:var(--mut)}
+.pod .bar{width:100%;border-radius:14px 14px 4px 4px;display:grid;place-items:start center;padding-top:10px;font:700 30px "Chakra Petch";animation:grow .9s ease both}
+.p1 .bar{height:170px;background:linear-gradient(180deg,#facc15,#a16207);color:#1a1300}
+.p2 .bar{height:120px;background:linear-gradient(180deg,#cbd5e1,#64748b);color:#0f172a;animation-delay:.2s}
+.p3 .bar{height:90px;background:linear-gradient(180deg,#f59e0b,#92400e);color:#1a0f00;animation-delay:.35s}
+@keyframes grow{from{transform:scaleY(0);transform-origin:bottom}to{transform:scaleY(1);transform-origin:bottom}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+/* modal e aviso */
+.modal{position:fixed;inset:0;background:#02030dcc;display:none;place-items:center;z-index:50;padding:16px}
+.modal.on{display:grid}
+.mbox{max-width:760px;width:100%;max-height:92vh;overflow:auto;animation:pop .25s ease}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f2550;border:1px solid var(--line);padding:12px 18px;border-radius:12px;z-index:70;font-weight:600;display:none;max-width:calc(100% - 32px)}
+.toast.on{display:block;animation:fade .25s}
+.optrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;margin-bottom:8px}
+.optrow input[type=radio]{width:22px;height:22px;min-height:0;accent-color:var(--ok)}
+.pairrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px;margin-bottom:8px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <button class="brand" data-act="home" aria-label="Arena do Conhecimento — início">
+  <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><path d="M20 2 36 11v18L20 38 4 29V11Z" fill="url(#hg)"/><path d="M22 8 13 22h6l-2 10 10-15h-6Z" fill="#facc15"/></svg>
+  Arena do Conhecimento</button>
+ <span class="sp"></span>
+ <div id="topR" class="row"></div>
+</div></header>
+
+<main class="wrap">
+<!-- INÍCIO -->
+<section class="view on" id="v-home">
+ <div class="hero">
+  <div>
+   <span class="pill p">Competição educativa · EJA e Ensino Fundamental</span>
+   <h1 style="margin-top:16px">Arena do Conhecimento</h1>
+   <p class="slogan">Conhecimento vale pontos. Aprender leva à vitória!</p>
+   <p class="lead">O professor monta a competição com os conteúdos da aula. Você entra com o código, responde aos desafios, soma pontos e disputa o pódio — sozinho ou com sua equipe.</p>
+   <div class="cta">
+    <button class="btn pri big" data-act="go-prof">Sou Professor</button>
+    <button class="btn yel big" data-act="go-aluno">Sou Aluno</button>
+   </div>
+   <form class="codebox" id="fCode">
+    <label for="homeCode" class="sr" style="position:absolute;left:-9999px">Código da competição</label>
+    <input id="homeCode" class="codein" maxlength="8" placeholder="CÓDIGO" autocomplete="off">
+    <button class="btn" type="submit">Entrar</button>
+   </form>
+   <button class="btn ghost sm" data-act="rules" style="margin-top:14px">Conhecer as regras do jogo</button>
+  </div>
+  <div class="emblem" aria-hidden="true">
+   <svg viewBox="0 0 400 400">
+    <defs>
+     <linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+     <linearGradient id="eg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+     <radialGradient id="glow"><stop offset="0" stop-color="#7c3aed" stop-opacity=".6"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient>
+    </defs>
+    <circle cx="200" cy="200" r="195" fill="url(#glow)"/>
+    <g class="orbit"><circle cx="200" cy="200" r="172" fill="none" stroke="#3b82f6" stroke-opacity=".45" stroke-width="2" stroke-dasharray="4 10"/><circle cx="372" cy="200" r="9" fill="#facc15"/><circle cx="28" cy="200" r="5" fill="#a78bfa"/></g>
+    <g class="orbit2"><circle cx="200" cy="200" r="142" fill="none" stroke="#a78bfa" stroke-opacity=".35" stroke-width="1.5"/><circle cx="200" cy="58" r="6" fill="#60a5fa"/><circle cx="200" cy="342" r="4" fill="#facc15"/></g>
+    <ellipse cx="200" cy="338" rx="100" ry="12" fill="#000" opacity=".35"/>
+    <path d="M200 68 314 134v132L200 332 86 266V134Z" fill="#0d1030" stroke="url(#eg)" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M200 98 288 149v102l-88 51-88-51V149Z" fill="url(#eg)"/>
+    <path d="M200 98 288 149 200 200 112 149Z" fill="#fff" opacity=".08"/>
+    <path d="M216 116 158 214h40l-14 74 64-108h-40Z" fill="url(#eg2)" stroke="#1a1300" stroke-width="4" stroke-linejoin="round"/>
+   </svg>
+   <span class="chip" style="left:0;top:16%">Acertou! <b>+100</b></span>
+   <span class="chip" style="right:0;top:42%">3 seguidas <b>+50</b></span>
+   <span class="chip" style="left:6%;bottom:10%">Rodada final <b>+200</b></span>
+  </div>
+ </div>
+
+ <h2>Três categorias em jogo</h2>
+ <div class="cats">
+  <article class="card cat"><div class="ic" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div><h3>Tecnologia</h3><p class="mut">Computador, internet, segurança digital e atalhos do dia a dia.</p></article>
+  <article class="card cat"><div class="ic" style="background:linear-gradient(135deg,#7c3aed,#5b21b6)"><svg viewBox="0 0 24 24"><path d="M5 21V4l13 4-13 4"/></svg></div><h3>Projeto de Vida</h3><p class="mut">Metas, escolhas, autoconhecimento e planejamento do futuro.</p></article>
+  <article class="card cat"><div class="ic" style="background:linear-gradient(135deg,#eab308,#a16207)"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></div><h3>Educação Física</h3><p class="mut">Saúde, esportes, movimento e cuidados com o corpo.</p></article>
+ </div>
+
+ <div class="sect">
+  <h2>Como funciona</h2>
+  <div class="steps">
+   <div class="card"><div class="n">1</div><h3>O professor cria</h3><p class="mut">Escolhe categorias, turmas, tempo e modo de jogo. Recebe um código de acesso.</p></div>
+   <div class="card"><div class="n">2</div><h3>O aluno entra</h3><p class="mut">Digita nome, turma e código, escolhe um avatar e espera a largada.</p></div>
+   <div class="card"><div class="n">3</div><h3>Ranking ao vivo</h3><p class="mut">Cada acerto soma pontos. No final, o pódio mostra os campeões.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- LOGIN PROFESSOR -->
+<section class="view" id="v-login">
+ <form class="card" id="fLogin" style="max-width:480px;margin:24px auto">
+  <h2>Área do professor</h2>
+  <p class="mut" style="margin:10px 0 18px">Digite a senha para acessar o painel.</p>
+  <div class="field"><label for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password"></div>
+  <p class="mut small" id="pwHint"></p>
+  <p class="err" id="l-err" role="alert"></p>
+  <button class="btn pri big" type="submit" style="width:100%">Entrar no painel</button>
+ </form>
+</section>
+
+<!-- PAINEL PROFESSOR -->
+<section class="view" id="v-prof">
+ <nav class="tabs" aria-label="Painel do professor">
+  <button data-act="ptab" data-tab="comps">Competições</button>
+  <button data-act="ptab" data-tab="nova">Nova competição</button>
+  <button data-act="ptab" data-tab="banco">Banco de perguntas</button>
+  <button data-act="ptab" data-tab="config">Configurações</button>
+ </nav>
+ <div id="profBody"></div>
+</section>
+
+<!-- ENTRADA DO ALUNO -->
+<section class="view" id="v-join">
+ <form class="card" id="fJoin" style="max-width:660px;margin:0 auto" novalidate>
+  <h2>Entrar na arena</h2>
+  <p class="mut" style="margin:8px 0 18px">Sem cadastro: só nome, turma e o código que o professor mostrou.</p>
+  <div class="field"><label for="j-code">Código da competição</label><input id="j-code" class="codein" maxlength="8" autocomplete="off"><p id="j-info" class="small mut" style="margin-top:6px"></p></div>
+  <div class="grid2">
+   <div class="field"><label for="j-name">Seu nome</label><input id="j-name" maxlength="30" autocomplete="off"></div>
+   <div class="field"><label for="j-turma">Turma</label><input id="j-turma" list="j-turmas" maxlength="24" autocomplete="off"><datalist id="j-turmas"></datalist></div>
+  </div>
+  <div class="field" id="j-teamF" hidden><label for="j-team">Sua equipe</label><select id="j-team"></select></div>
+  <div class="field"><label>Escolha seu avatar</label><div class="avgrid" id="j-av"></div></div>
+  <p class="err" id="j-err" role="alert"></p>
+  <button class="btn yel big" type="submit" style="width:100%">Entrar na competição</button>
+ </form>
+</section>
+
+<!-- JOGO -->
+<section class="view" id="v-play">
+ <div id="hud" class="hud"></div>
+ <div id="stage"></div>
+</section>
+</main>
+
+<footer><div class="wrap">Arena do Conhecimento · Conhecimento vale pontos. Aprender leva à vitória!</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="card mbox" id="mbox"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=ms=>{const s=Math.round((ms||0)/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+
+/* ---------- armazenamento (neste navegador, sincroniza entre abas) ---------- */
+let hasLS=true;try{localStorage.setItem('arena:t','1');localStorage.removeItem('arena:t')}catch(e){hasLS=false}
+const mem={};
+let bc=null;try{bc=new BroadcastChannel('arena-conhecimento')}catch(e){}
+const ping=()=>{try{bc&&bc.postMessage(1)}catch(e){}};
+const S={
+ get(k){if(!hasLS)return mem[k]??null;try{const v=localStorage.getItem(k);return v==null?null:JSON.parse(v)}catch(e){return null}},
+ set(k,v){if(!hasLS)mem[k]=v;else{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast('Sem espaço para salvar. Remova imagens grandes do banco.');return}}ping()},
+ del(k){if(!hasLS)delete mem[k];else{try{localStorage.removeItem(k)}catch(e){}}ping()},
+ keys(p){if(!hasLS)return Object.keys(mem).filter(k=>k.startsWith(p));const o=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(p))o.push(k)}}catch(e){}return o}
+};
+const smem={};
+const SS={get(k){try{const v=sessionStorage.getItem(k);return v==null?(smem[k]??null):JSON.parse(v)}catch(e){return smem[k]??null}},set(k,v){smem[k]=v;try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){delete smem[k];try{sessionStorage.removeItem(k)}catch(e){}}};
+
+/* ---------- dados ---------- */
+const CATS=['Tecnologia','Projeto de Vida','Educação Física'];
+const ALLCATS=[...CATS,'Interdisciplinar'];
+const MODES={rapida:{n:'Resposta rápida',pts:100},vf:{n:'Verdadeiro ou falso',pts:100},assoc:{n:'Associação',pts:100},surpresa:{n:'Desafio surpresa',pts:150},final:{n:'Rodada final',pts:200}};
+const MORDER=Object.keys(MODES);
+const DIFF={facil:'Fácil',medio:'Médio',dificil:'Difícil'};
+const AV=[['#3b82f6','#1e40af','M13 2 4 14h6l-1 8 9-12h-6Z'],['#7c3aed','#4c1d95','M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7Z'],['#f59e0b','#b45309','M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 3s1-3 0-7Z'],['#06b6d4','#1d4ed8','M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5Z'],['#eab308','#a16207','M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5Z'],['#a855f7','#3b82f6','M12 2l9 10-9 10-9-10Z'],['#ef4444','#7c3aed','M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z'],['#10b981','#065f46','M2 20l7-12 4 6 3-4 6 10Z'],['#6366f1','#312e81','M15 2a10 10 0 1 0 7 15A8 8 0 0 1 15 2Z'],['#f97316','#9a3412','M12 2l4 8v8l-4 4-4-4v-8Z'],['#0ea5e9','#7c3aed','M12 2l8.7 5v10L12 22l-8.7-5V7Z'],['#22c55e','#3b82f6','M20 3C9 3 4 9 4 15c0 3 2 6 2 6s1-6 7-9c-4 4-5 7-5 9 8 0 12-7 12-18Z']];
+const av=(i,cls='')=>{const a=AV[(Number(i)|0)%AV.length]||AV[0];return `<span class="av ${cls}" style="--a:${a[0]};--b:${a[1]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${a[2]}"/></svg></span>`};
+const teamAv=(name,cls='')=>`<span class="av team ${cls}">${esc((name||'?').trim()[0]||'?')}</span>`;
+
+const mk=(id,mode,cat,diff,subj,text,a,ans,exp)=>({id,mode,cat,diff,subj,text,opts:mode==='assoc'?[]:mode==='vf'?['Verdadeiro','Falso']:a,pairs:mode==='assoc'?a:[],ans,exp,img:'',pts:MODES[mode].pts});
+const SEED=[
+ mk('s01','rapida','Tecnologia','facil','Hardware','Qual destes é um dispositivo de entrada?',['Monitor','Teclado','Impressora','Caixa de som'],1,'O teclado envia informações para o computador. Monitor, impressora e caixa de som são dispositivos de saída.'),
+ mk('s02','rapida','Tecnologia','facil','Atalhos','Qual atalho copia um texto selecionado?',['Ctrl + V','Ctrl + Z','Ctrl + C','Ctrl + X'],2,'Ctrl + C copia. Ctrl + V cola, Ctrl + X recorta e Ctrl + Z desfaz.'),
+ mk('s03','rapida','Tecnologia','medio','Internet','O que é um navegador?',['Um antivírus','Um programa para acessar sites','Um tipo de cabo de rede','Uma rede social'],1,'Navegadores, como Chrome e Firefox, são programas usados para abrir páginas da internet.'),
+ mk('s04','vf','Tecnologia','medio','Hardware','A memória RAM guarda os arquivos mesmo depois que o computador é desligado.',null,1,'Falso. A RAM é temporária e se apaga ao desligar. Quem guarda arquivos é o armazenamento (HD, SSD ou nuvem).'),
+ mk('s05','vf','Tecnologia','facil','Segurança digital','Uma senha forte mistura letras maiúsculas, minúsculas, números e símbolos.',null,0,'Verdadeiro. Misturar tipos de caracteres torna a senha muito mais difícil de adivinhar.'),
+ mk('s06','assoc','Tecnologia','medio','Conceitos básicos','Relacione cada termo à sua definição.',[['Hardware','Parte física do computador'],['Software','Programas e aplicativos'],['Mouse','Aponta e clica na tela'],['Wi-Fi','Conexão à internet sem fio']],null,'Hardware é o que você toca; software é o que roda nele.'),
+ mk('s07','surpresa','Tecnologia','dificil','Segurança digital','Você recebe um e-mail dizendo que ganhou um prêmio. Para receber, ele pede a senha do seu banco. O que é mais seguro fazer?',['Responder com a senha para não perder o prêmio','Clicar no link só para ver se é verdade','Não responder, apagar o e-mail e avisar quem puder ajudar','Encaminhar para os amigos participarem também'],2,'Isso é um golpe chamado phishing. Bancos e empresas sérias nunca pedem senha por e-mail.'),
+ mk('t01','rapida','Tecnologia','facil','Atalhos','Qual atalho desfaz a última ação?',['Ctrl + Z','Ctrl + S','Ctrl + P','Ctrl + A'],0,'Ctrl + Z desfaz. Ctrl + S salva, Ctrl + P imprime e Ctrl + A seleciona tudo.'),
+ mk('t02','rapida','Tecnologia','medio','Arquivos','Qual destas extensões indica um arquivo de imagem?',['.docx','.jpg','.mp3','.xlsx'],1,'JPG é um formato de imagem. DOCX é texto, MP3 é áudio e XLSX é planilha.'),
+ mk('t03','vf','Tecnologia','medio','Segurança digital','Usar o Wi-Fi público de uma praça é seguro para acessar o aplicativo do banco.',null,1,'Falso. Redes públicas podem ser monitoradas. Para o banco, prefira a internet do celular ou uma rede de confiança.'),
+ mk('t04','vf','Tecnologia','facil','Internet','O Gmail é um serviço de e-mail.',null,0,'Verdadeiro. O Gmail é o serviço de e-mail do Google.'),
+ mk('t05','assoc','Tecnologia','facil','Atalhos','Relacione cada atalho à sua função.',[['Ctrl + C','Copiar'],['Ctrl + V','Colar'],['Ctrl + X','Recortar'],['Ctrl + S','Salvar']],null,'Esses quatro atalhos economizam muito tempo no dia a dia.'),
+ mk('t06','surpresa','Tecnologia','dificil','Informação','Chega no grupo da família uma notícia chocante, sem fonte, pedindo para compartilhar com urgência. O que fazer?',['Compartilhar logo, para avisar todo mundo','Verificar em sites de notícias confiáveis antes de repassar','Apagar o grupo','Responder com a senha do celular'],1,'Mensagens urgentes e sem fonte costumam ser notícias falsas. Verifique antes de compartilhar.'),
+ mk('t07','final','Tecnologia','medio','E-mail','Para enviar um trabalho por e-mail com o arquivo junto, o que você precisa fazer antes de clicar em Enviar?',['Imprimir o arquivo','Anexar o arquivo e colocar o e-mail do destinatário','Desligar o computador','Mudar a cor da tela'],1,'Sem o anexo e sem o destinatário correto, o trabalho não chega.'),
+ mk('t08','final','Tecnologia','dificil','Arquivos','Você salvou um arquivo e não sabe onde ele ficou. Qual é a forma mais rápida de encontrá-lo?',['Formatar o computador','Usar a busca de arquivos digitando o nome','Criar o arquivo de novo','Esperar ele aparecer sozinho'],1,'A busca (no Chromebook, a tecla de pesquisa ou o app Arquivos) localiza o arquivo pelo nome.'),
+ mk('t09','final','Tecnologia','dificil','Segurança digital','Qual atitude protege melhor suas contas na internet?',['Usar a mesma senha em todos os sites','Ativar a verificação em duas etapas e usar senhas diferentes','Anotar a senha num papel colado no monitor','Contar a senha para os colegas'],1,'A verificação em duas etapas pede uma confirmação extra e impede o acesso mesmo se alguém descobrir sua senha.'),
+ mk("a01",'rapida','Tecnologia',"facil","Hardware","Qual peça é considerada o \"cérebro\" do computador?",["Memória RAM", "Processador (CPU)", "Placa-mãe", "Fonte"],1,"O processador faz os cálculos e executa as instruções."),
+ mk("a02",'rapida','Tecnologia',"medio","Hardware","A memória RAM pode ser comparada a:",["Um armário", "Uma mesa de trabalho", "Uma geladeira", "Um cofre"],1,"A RAM guarda o que está em uso agora, como uma mesa de trabalho. O armário é o armazenamento (HD ou SSD)."),
+ mk("a03",'rapida','Tecnologia',"medio","Hardware","Qual peça liga todas as outras dentro do computador?",["Placa-mãe", "Processador", "SSD", "Bateria"],0,"A placa-mãe conecta processador, memória, armazenamento e as demais peças."),
+ mk("a04",'rapida','Tecnologia',"facil","Periféricos","Qual destes é um dispositivo de saída?",["Microfone", "Webcam", "Projetor", "Scanner"],2,"O projetor mostra informações. Microfone, webcam e scanner enviam informações para o computador (entrada)."),
+ mk("a05",'rapida','Tecnologia',"medio","Periféricos","Qual destes é, ao mesmo tempo, de entrada e de saída?",["Teclado", "Monitor", "Tela sensível ao toque", "Mouse"],2,"A tela sensível ao toque mostra imagens (saída) e recebe toques (entrada)."),
+ mk("a06",'rapida','Tecnologia',"medio","Teclado","No Chromebook, como ativar o Caps Lock?",["Alt + Pesquisa", "Ctrl + Shift", "Shift + Tab", "Ctrl + Alt"],0,"O Chromebook não tem tecla Caps Lock: use Alt + Pesquisa."),
+ mk("a07",'rapida','Tecnologia',"dificil","Teclado","Qual atalho mostra a lista de atalhos do Chromebook?",["Ctrl + Alt + /", "Ctrl + P", "Alt + Tab", "Ctrl + J"],0,"Ctrl + Alt + / abre a lista com todos os atalhos."),
+ mk("a08",'rapida','Tecnologia',"facil","Teclado","Na posição correta de digitação, onde ficam os dedos indicadores?",["Nas teclas A e L", "Nas teclas F e J", "Na barra de espaço", "Nas setas"],1,"F e J têm um pequeno relevo para você encontrar a posição sem olhar."),
+ mk("a09",'rapida','Tecnologia',"facil","Atalhos","Qual atalho abre uma nova aba no Chrome?",["Ctrl + T", "Ctrl + W", "Ctrl + R", "Ctrl + D"],0,"Ctrl + T abre uma nova aba. Ctrl + W fecha, Ctrl + R atualiza e Ctrl + D adiciona aos favoritos."),
+ mk("a10",'rapida','Tecnologia',"medio","Atalhos","Você fechou uma aba sem querer. Qual atalho a reabre?",["Ctrl + Shift + T", "Ctrl + Z", "Ctrl + T", "Ctrl + H"],0,"Ctrl + Shift + T reabre a última aba fechada."),
+ mk("a11",'rapida','Tecnologia',"facil","Atalhos","No Google Docs, o atalho Ctrl + B deixa o texto:",["Em itálico", "Sublinhado", "Em negrito", "Maior"],2,"Ctrl + B é negrito, Ctrl + I é itálico e Ctrl + U é sublinhado."),
+ mk("a12",'rapida','Tecnologia',"facil","Atalhos","Qual atalho procura uma palavra na página?",["Ctrl + F", "Ctrl + P", "Ctrl + A", "Ctrl + L"],0,"Ctrl + F abre a busca dentro da página."),
+ mk("a13",'rapida','Tecnologia',"medio","Internet","Qual é a diferença entre internet e web?",["São a mesma coisa", "A internet é a rede; a web são os sites ligados por links", "A web é o Wi-Fi", "A internet só funciona no celular"],1,"A internet é a rede que liga os aparelhos. A web é o conjunto de sites que usamos por meio dela."),
+ mk("a14",'rapida','Tecnologia',"facil","Internet","Um endereço que termina em .gov.br pertence a:",["Uma loja", "Um órgão do governo", "Uma escola", "Uma rede social"],1,".gov.br é do governo, .edu.br é de ensino e .org.br de organizações sem fins lucrativos."),
+ mk("a15",'rapida','Tecnologia',"medio","Internet","O que o cadeado e o \"https\" no endereço do site indicam?",["Que o site é pago", "Que a conexão é protegida", "Que o site está fora do ar", "Que o site tem vírus"],1,"Indicam conexão protegida. Mesmo assim, desconfie de links estranhos."),
+ mk("a16",'rapida','Tecnologia',"medio","Buscadores","Qual é a diferença entre navegador e buscador?",["Nenhuma", "O navegador abre sites; o buscador encontra sites", "O buscador abre sites; o navegador encontra sites", "O navegador é um aplicativo de e-mail"],1,"Chrome é um navegador. Google é um buscador."),
+ mk("a17",'rapida','Tecnologia',"medio","Buscadores","Para buscar uma frase exata no Google, você deve:",["Colocá-la entre aspas", "Escrevê-la em letras maiúsculas", "Usar o sinal de menos", "Terminar com ponto final"],0,"As aspas fazem o buscador procurar exatamente aquela frase. O sinal de menos exclui palavras."),
+ mk("a18",'rapida','Tecnologia',"facil","Buscadores","Em um resultado de busca, o que a palavra \"Patrocinado\" indica?",["Um site do governo", "Um anúncio pago", "O resultado mais confiável", "Um site novo"],1,"Resultados patrocinados são anúncios: alguém pagou para aparecer ali."),
+ mk("a19",'rapida','Tecnologia',"facil","Download e upload","Trazer um arquivo da internet para o seu aparelho é:",["Upload", "Download", "Streaming", "Backup"],1,"Download é baixar. Upload é enviar um arquivo para a internet."),
+ mk("a20",'rapida','Tecnologia',"dificil","Download e upload","No Chrome, qual atalho mostra os downloads?",["Ctrl + J", "Ctrl + D", "Ctrl + H", "Ctrl + S"],0,"Ctrl + J mostra os downloads. Os arquivos ficam na pasta Downloads, no aplicativo Arquivos."),
+ mk("a21",'rapida','Tecnologia',"facil","Chromebook","Qual é o sistema operacional do Chromebook?",["Windows", "iOS", "ChromeOS", "Linux Mint"],2,"O Chromebook usa o ChromeOS, do Google."),
+ mk("a22",'rapida','Tecnologia',"facil","Chromebook","Ao terminar de usar o Chromebook da escola, o que você deve fazer?",["Fechar a tampa e ir embora", "Clicar no relógio e em Sair", "Emprestar a senha ao colega", "Tirar da tomada"],1,"Sair da conta protege seus arquivos e e-mails. O relógio fica no canto inferior direito."),
+ mk("a23",'rapida','Tecnologia',"medio","Canva","No Canva, qual formato é o melhor para imprimir ou entregar um trabalho?",["PNG", "JPG", "PDF", "MP4"],2,"PDF é indicado para impressão e entrega. PNG é imagem de qualidade, JPG é mais leve e MP4 é vídeo."),
+ mk("a24",'rapida','Tecnologia',"facil","Canva","No Canva, o que significa o ícone de coroa em um item?",["Item mais popular", "Item do plano pago", "Item favorito", "Item novo"],1,"A coroa indica que o item só está disponível no plano pago."),
+ mk("a25",'rapida','Tecnologia',"medio","Google Sala de Aula","No Google Sala de Aula, para tirar uma dúvida só com o professor você usa:",["O Mural", "Os comentários particulares", "A aba Pessoas", "O chat do Meet"],1,"Comentários particulares são vistos só por você e pelo professor."),
+ mk("a26",'rapida','Tecnologia',"medio","Google Docs","Ao compartilhar um documento do Google Docs, qual permissão deixa a pessoa alterar o texto?",["Leitor", "Comentarista", "Editor", "Visitante"],2,"O Leitor só vê, o Comentarista comenta e o Editor pode alterar."),
+ mk("a27",'rapida','Tecnologia',"facil","Google Planilhas","Em uma planilha, o que significa o endereço B2?",["Página 2 da aba B", "Coluna B, linha 2", "Linha B, coluna 2", "Segunda planilha"],1,"As colunas são letras e as linhas são números. B2 é a célula na coluna B, linha 2."),
+ mk("a28",'rapida','Tecnologia',"facil","Google Planilhas","Toda fórmula no Google Planilhas começa com:",["+", "=", "#", "@"],1,"O sinal de igual avisa a planilha que vem um cálculo."),
+ mk("a29",'rapida','Tecnologia',"medio","Google Planilhas","Qual fórmula calcula a média dos valores de D2 até D4?",["=SOMA(D2:D4)", "=MÉDIA(D2:D4)", "=MÁXIMO(D2:D4)", "=D2+D4"],1,"MÉDIA calcula a média. D2:D4 significa de D2 até D4."),
+ mk("a30",'rapida','Tecnologia',"facil","Google Maps","No Google Maps, o bonequinho amarelo serve para:",["Ver o trânsito", "Abrir o Street View", "Medir distâncias", "Ativar o modo satélite"],1,"Arrastando o bonequinho para o mapa, você vê as ruas como se estivesse lá."),
+ mk("a31",'rapida','Tecnologia',"facil","Google Meet","No Google Meet, qual atitude é adequada enquanto outra pessoa fala?",["Deixar o microfone ligado", "Manter o microfone desligado", "Sair da chamada", "Escrever em maiúsculas no chat"],1,"Microfone desligado evita barulho. Para falar, levante a mão."),
+ mk("a32",'rapida','Tecnologia',"facil","Google Forms","No Google Forms, o asterisco vermelho indica:",["Uma pergunta errada", "Uma pergunta obrigatória", "Uma pergunta opcional", "Uma pergunta com imagem"],1,"Perguntas com asterisco vermelho precisam ser respondidas antes de enviar."),
+ mk("a33",'rapida','Tecnologia',"medio","Google Forms","Qual tipo de pergunta do Forms permite marcar várias opções (quadradinhos)?",["Múltipla escolha", "Caixas de seleção", "Lista suspensa", "Escala linear"],1,"Caixas de seleção (quadradinhos) aceitam várias respostas. Múltipla escolha (bolinhas) aceita só uma."),
+ mk("a34",'rapida','Tecnologia',"dificil","Inteligência artificial","Qual é a ordem correta das etapas de uma IA?",["Resposta, dados, modelo, treinamento", "Dados, treinamento, modelo, resposta", "Modelo, dados, resposta, treinamento", "Treinamento, resposta, dados, modelo"],1,"A IA aprende com dados no treinamento, vira um modelo e então gera respostas."),
+ mk("a35",'rapida','Tecnologia',"facil","Prompt","O que é um prompt?",["Um tipo de vírus", "O pedido escrito para a IA", "Um cabo de rede", "Uma rede social"],1,"Prompt é o pedido que você escreve. Pedido claro gera resposta útil."),
+ mk("a36",'rapida','Tecnologia',"facil","ChatGPT","O ChatGPT é um assistente de IA criado por qual empresa?",["Google", "OpenAI", "Apple", "Samsung"],1,"O ChatGPT é da OpenAI e foi lançado em novembro de 2022. O Gemini é do Google."),
+ mk("a37",'rapida','Tecnologia',"medio","Gemini Notebook","O Gemini Notebook (antigo NotebookLM) responde com base em:",["Qualquer site da internet", "Apenas nos materiais que você enviou (fontes)", "Opiniões de outros usuários", "Respostas sorteadas"],1,"Ele usa só as fontes do caderno e mostra citações com o trecho de onde tirou a resposta."),
+ mk("a38",'rapida','Tecnologia',"medio","Gamma","No Gamma, cada slide da apresentação é chamado de:",["Página", "Cartão", "Bloco", "Quadro"],1,"O Gamma organiza a apresentação em cartões."),
+ mk("a39",'rapida','Tecnologia',"medio","Gmail","No Gmail, qual campo envia uma cópia oculta, protegendo os endereços?",["Para", "Cc", "Cco", "Assunto"],2,"Cco é cópia oculta: quem recebe não vê os outros endereços. Cc é cópia visível."),
+ mk("a40",'rapida','Tecnologia',"facil","Google Drive","No Google Drive, onde ficam os arquivos que outras pessoas compartilharam com você?",["Lixeira", "Compartilhados comigo", "Armazenamento", "Rascunhos"],1,"A seção Compartilhados comigo reúne o que outras pessoas enviaram para você."),
+ mk("b01",'vf','Tecnologia',"facil","Hardware","O SSD é mais rápido que o HD.",null,0,"Verdadeiro. Os dois guardam arquivos, mas o SSD é mais rápido."),
+ mk("b02",'vf','Tecnologia',"facil","História da tecnologia","O ENIAC, computador de 1946, cabia na palma da mão.",null,1,"Falso. O ENIAC ocupava uma sala inteira e pesava cerca de 30 toneladas."),
+ mk("b03",'vf','Tecnologia',"facil","Teclado","O teclado do Chromebook tem uma tecla Windows.",null,1,"Falso. No Chromebook não existe tecla Windows. Há a tecla Pesquisa."),
+ mk("b04",'vf','Tecnologia',"medio","Atalhos","Ctrl + W fecha a aba atual no Chrome.",null,0,"Verdadeiro. E Ctrl + Shift + T reabre a aba fechada."),
+ mk("b05",'vf','Tecnologia',"facil","Internet","Os dados móveis (4G/5G) gastam o pacote de internet do celular.",null,0,"Verdadeiro. No Wi-Fi, o pacote não é usado."),
+ mk("b06",'vf','Tecnologia',"medio","Buscadores","O DuckDuckGo é um buscador que não guarda o histórico de pesquisa.",null,0,"Verdadeiro. Por isso é lembrado por quem quer mais privacidade."),
+ mk("b07",'vf','Tecnologia',"facil","Download e upload","Upload é enviar um arquivo do seu aparelho para a internet.",null,0,"Verdadeiro. Por exemplo: Novo, Upload de arquivo, no Google Drive."),
+ mk("b08",'vf','Tecnologia',"medio","Chromebook","Sem conta Google, o Chromebook funciona completamente.",null,1,"Falso. Sem a conta Google, o Chromebook não funciona por completo."),
+ mk("b09",'vf','Tecnologia',"facil","Google Docs","O Google Docs salva o documento automaticamente no Drive.",null,0,"Verdadeiro. Não é preciso clicar em salvar."),
+ mk("b10",'vf','Tecnologia',"facil","Inteligência artificial","A inteligência artificial nunca erra, então não é preciso conferir as respostas.",null,1,"Falso. A IA pode inventar informações e usar dados antigos. Sempre confira."),
+ mk("b11",'vf','Tecnologia',"dificil","ChatGPT","A idade mínima para usar o ChatGPT é 13 anos.",null,0,"Verdadeiro. Menores de 18 precisam da permissão dos responsáveis."),
+ mk("b12",'vf','Tecnologia',"facil","Gmail","É seguro enviar sua senha quando alguém pede por e-mail.",null,1,"Falso. Nunca envie sua senha por e-mail: é golpe."),
+ mk("b13",'vf','Tecnologia',"medio","Imagens com IA","Deepfakes são imagens ou vídeos falsos que imitam pessoas reais.",null,0,"Verdadeiro. Verifique detalhes, origem e faça pesquisa reversa por imagem."),
+ mk("b14",'vf','Tecnologia',"facil","Uso ético da IA","Apresentar como seu um texto feito pela IA é plágio.",null,0,"Verdadeiro. Plágio é apresentar como seu o que outra pessoa ou ferramenta fez."),
+ mk("b15",'vf','Tecnologia',"medio","Google Planilhas","Na planilha, o sinal * é usado para multiplicar.",null,0,"Verdadeiro. + soma, - subtrai, * multiplica e / divide."),
+ mk("c01",'assoc','Tecnologia',"dificil","História da tecnologia","Relacione cada invenção ao seu momento na história.",[["Roda e escrita", "Cerca de 3500 a.C., na Mesopotâmia"], ["Prensa de Gutenberg", "Cerca de 1450"], ["ARPANET", "1969, base da internet"], ["World Wide Web", "1989, proposta por Tim Berners-Lee"]],null,"A tecnologia evolui há milhares de anos: da roda à web."),
+ mk("c02",'assoc','Tecnologia',"medio","Hardware","Relacione cada peça à sua função.",[["Processador", "Faz cálculos e executa instruções"], ["Memória RAM", "Guarda o que está em uso agora"], ["SSD", "Guarda arquivos mesmo desligado"], ["Placa-mãe", "Liga todas as peças"]],null,"Cada peça tem um papel; juntas, fazem o computador funcionar."),
+ mk("c03",'assoc','Tecnologia',"medio","Atalhos","Relacione cada atalho do Chrome à sua função.",[["Ctrl + T", "Abrir nova aba"], ["Ctrl + W", "Fechar a aba"], ["Ctrl + R", "Atualizar a página"], ["Ctrl + D", "Adicionar aos favoritos"]],null,"Atalhos deixam a navegação mais rápida."),
+ mk("c04",'assoc','Tecnologia',"medio","Internet","Relacione cada final de endereço ao seu significado.",[[".gov.br", "Governo"], [".edu.br", "Instituição de ensino"], [".org.br", "Organização sem fins lucrativos"], [".br", "Site do Brasil"]],null,"O final do endereço ajuda a saber quem é o dono do site."),
+ mk("c05",'assoc','Tecnologia',"facil","Gmail","Relacione cada pasta do Gmail ao que ela guarda.",[["Rascunhos", "Mensagens ainda não enviadas"], ["Spam", "Mensagens suspeitas ou indesejadas"], ["Enviados", "Mensagens que você mandou"], ["Lixeira", "Mensagens apagadas"]],null,"Conhecer as pastas ajuda a encontrar mensagens."),
+ mk("c06",'assoc','Tecnologia',"medio","Google Planilhas","Relacione cada função à sua finalidade.",[["SOMA", "Soma os valores"], ["MÉDIA", "Calcula a média"], ["MÁXIMO", "Mostra o maior valor"], ["MÍNIMO", "Mostra o menor valor"]],null,"Funções fazem cálculos automaticamente."),
+ mk("c07",'assoc','Tecnologia',"medio","Inteligência artificial","Relacione cada ferramenta ao que ela faz.",[["Gamma", "Cria apresentações com IA"], ["Gemini Notebook", "Responde com base nas suas fontes"], ["ChatGPT", "Assistente de IA da OpenAI"], ["Canva", "Plataforma de design on-line"]],null,"Cada ferramenta serve para uma tarefa diferente."),
+ mk("c08",'assoc','Tecnologia',"dificil","Canva","Relacione cada formato de exportação ao seu uso.",[["PNG", "Imagem de qualidade"], ["JPG", "Imagem mais leve"], ["PDF", "Impressão e entrega"], ["MP4", "Vídeo"]],null,"Escolher o formato certo evita problemas na entrega."),
+ mk("d01",'surpresa','Tecnologia',"medio","Google Sala de Aula","Você anexou o arquivo da atividade no Google Sala de Aula, mas ela continua aparecendo como não entregue. O que faltou?",["Clicar em Entregar", "Fechar o navegador", "Apagar o arquivo", "Mandar e-mail para a turma"],0,"Depois de anexar, é preciso clicar em Entregar (ou Marcar como concluída)."),
+ mk("d02",'surpresa','Tecnologia',"medio","Buscadores","Pesquisando para um trabalho, você encontra informações diferentes em dois sites. O que fazer?",["Usar o primeiro resultado", "Comparar fontes, preferir sites confiáveis e verificar a data", "Inventar uma resposta", "Copiar os dois textos inteiros"],1,"Comparar fontes e checar a data ajuda a evitar informações erradas ou desatualizadas."),
+ mk("d03",'surpresa','Tecnologia',"medio","Uso ético da IA","Um colega quer que a IA escreva a redação inteira para ele entregar como se fosse dele. Qual é o uso ético?",["Fazer do mesmo jeito", "Usar a IA para tirar dúvidas e revisar, escrever com as próprias palavras e avisar o uso", "Copiar a redação de outro colega", "Não fazer a redação"],1,"A IA deve ser apoio para aprender, não atalho que faz o trabalho no seu lugar."),
+ mk("d04",'surpresa','Tecnologia',"dificil","Gmail","Você vai enviar um e-mail para a turma toda e não quer que um veja o endereço do outro. Onde coloca os endereços?",["Para", "Cc", "Cco", "Assunto"],2,"No Cco (cópia oculta), os endereços ficam protegidos."),
+ mk("d05",'surpresa','Tecnologia',"medio","Google Planilhas","Você quer somar as notas que estão nas células B2, B3 e B4. Qual fórmula usar?",["=SOMA(B2:B4)", "SOMA B2 B4", "=B2:B4", "=MÉDIA(B2:B4)"],0,"A fórmula começa com = e B2:B4 indica de B2 até B4."),
+ mk("d06",'surpresa','Tecnologia',"medio","Imagens com IA","Você recebeu uma imagem de uma pessoa famosa dizendo algo absurdo e desconfia que é deepfake. O que fazer?",["Compartilhar logo", "Verificar detalhes, a origem e fazer uma pesquisa reversa por imagem", "Acreditar, porque tem foto", "Editar a imagem e repassar"],1,"Imagens falsas parecem reais. Verificar antes de compartilhar evita espalhar mentiras."),
+ mk("d07",'surpresa','Tecnologia',"facil","Download e upload","O download de um vídeo está muito lento na sala de aula. Qual pode ser a causa?",["Muitas pessoas usando a mesma rede", "A cor do papel de parede", "O teclado ABNT2", "O volume do som"],0,"Tamanho do arquivo, velocidade da internet, sinal do Wi-Fi e pessoas na mesma rede influenciam a velocidade."),
+ mk("d08",'surpresa','Tecnologia',"medio","Prompt","Você quer que a IA ajude a estudar para a prova de História. Qual é o melhor prompt?",["\"faz aí\"", "\"Resuma em 5 tópicos, com linguagem simples, o texto sobre a Revolução Industrial para um aluno do 9º ano\"", "\"Me dá a resposta da prova\"", "\"História\""],1,"Um bom prompt diz a tarefa, o contexto, o formato e o tom."),
+ mk("e01",'final','Tecnologia',"medio","Canva e Sala de Aula","Para fazer um cartaz no Canva e entregá-lo no Google Sala de Aula, qual caminho está correto?",["Criar no Canva, Compartilhar, Baixar em PDF, adicionar na atividade e Entregar", "Tirar print da tela e mandar no chat do Meet", "Criar no Canva e só fechar a aba", "Enviar a senha do Canva para o professor"],0,"Baixar em PDF e anexar na atividade garante que o professor receba o trabalho."),
+ mk("e02",'final','Tecnologia',"medio","Google Forms","Você criou um formulário no Google Forms para uma pesquisa com a turma. Onde vê os resultados em gráficos?",["Na aba Respostas", "Na Lixeira do Drive", "Na pasta Spam do Gmail", "No Google Maps"],0,"A aba Respostas mostra gráficos e permite enviar tudo para uma planilha."),
+ mk("e03",'final','Tecnologia',"dificil","Uso ético da IA","Qual destas situações mostra o uso responsável da IA?",["Colocar CPF e endereço no chat", "Pedir explicação, conferir em outra fonte e escrever com suas palavras", "Usar a IA na prova sem permissão", "Inventar fontes para o trabalho"],1,"Conferir, proteger dados pessoais e escrever com as próprias palavras é usar a IA com responsabilidade."),
+ mk("e04",'final','Tecnologia',"facil","Google Meet","Uma aula pelo Google Meet vai começar. Qual sequência está correta?",["Clicar no link, permitir câmera e microfone, Participar agora", "Desligar a internet e clicar no link", "Instalar um programa pago antes", "Pedir a senha do professor"],0,"O Meet funciona sem instalar nada: basta o link e permitir câmera e microfone."),
+ mk("g01",'rapida','Tecnologia',"facil","Google Drive","Ao compartilhar um arquivo no Drive, qual opção de acesso é a mais segura?",["Qualquer pessoa com o link", "Restrito", "Público na web", "Sem senha"],1,"No modo Restrito, só abre quem você adicionou."),
+ mk("g02",'rapida','Tecnologia',"facil","Google Drive","Depois de digitar o e-mail e escolher a permissão, o que você clica para compartilhar o arquivo?",["Enviar", "Salvar", "Imprimir", "Fechar"],0,"Ao clicar em Enviar, a pessoa recebe um aviso por e-mail."),
+ mk("g03",'rapida','Tecnologia',"medio","Google Apresentações","Qual é o endereço do Google Apresentações?",["slides.google.com", "docs.google.com", "sheets.google.com", "forms.google.com"],0,"Cada app tem seu endereço: slides para apresentações, docs para textos, sheets para planilhas e forms para formulários."),
+ mk("g04",'rapida','Tecnologia',"medio","Google Apresentações","No Google Apresentações, onde você muda as cores e as letras da apresentação inteira?",["Menu Slide > Alterar tema", "Menu Arquivo > Imprimir", "Botão Compartilhar", "Menu Ajuda"],0,"Alterar tema muda o visual de todos os slides de uma vez."),
+ mk("g05",'rapida','Tecnologia',"medio","Google Apresentações","O que são as notas do orador?",["Comentários dos colegas", "Texto que só você vê durante a apresentação", "Legendas automáticas", "O título do slide"],1,"As notas ajudam a lembrar o que falar, sem aparecer para a turma."),
+ mk("g06",'rapida','Tecnologia',"facil","Google Apresentações","Durante a apresentação, qual tecla sai do modo de apresentação e volta para a edição?",["Enter", "Esc", "Espaço", "Tab"],1,"Esc encerra a apresentação. As setas avançam e voltam os slides."),
+ mk("g07",'rapida','Tecnologia',"medio","Google Apresentações","Como baixar uma apresentação do Google Apresentações em PDF?",["Arquivo > Fazer download > PDF", "Inserir > Imagem", "Slide > Alterar tema", "Apresentar > Esc"],0,"O menu Arquivo também permite baixar em PowerPoint."),
+ mk("g08",'rapida','Tecnologia',"medio","Google Apresentações","Para um trabalho escolar simples feito em grupo, qual ferramenta o material indica como melhor?",["Google Apresentações", "Google Maps", "Google Tradutor", "Gmail"],0,"O Google Apresentações permite que cada um edite no seu Chromebook ao mesmo tempo. O Canva é melhor para artes mais enfeitadas."),
+ mk("g09",'rapida','Tecnologia',"medio","Google Agenda","No Google Agenda, qual é a diferença entre evento e tarefa?",["Não há diferença", "Evento é compromisso com data e hora; tarefa é algo a fazer, com prazo, que pode ser marcado como concluído", "Tarefa sempre tem convidados", "Evento só aparece no celular"],1,"Eventos marcam compromissos. Tarefas são coisas a fazer que você marca como concluídas."),
+ mk("g10",'rapida','Tecnologia',"facil","Google Agenda","Para marcar um compromisso que vale o dia todo no Google Agenda, você marca a opção:",["Repetir", "Dia inteiro", "Lembrete", "Convidados"],1,"Dia inteiro tira o horário do evento."),
+ mk("g11",'rapida','Tecnologia',"facil","Google Agenda","Qual recurso do Google Agenda serve para cadastrar o horário de aulas que se repete toda semana?",["Repetir", "Cores", "Convidados", "Chamada de vídeo"],0,"Com Repetir, o evento aparece automaticamente toda semana."),
+ mk("g12",'rapida','Tecnologia',"facil","Google Agenda","Qual visão do Google Agenda é mais indicada para ver as provas e entregas do mês inteiro?",["Dia", "Semana", "Mês", "Agenda"],2,"Dia mostra hora por hora, Semana ajuda a planejar os estudos e Mês mostra o mês inteiro."),
+ mk("g13",'rapida','Tecnologia',"facil","Nuvem","O que significa guardar arquivos na nuvem?",["Guardar no pen drive", "Guardar em computadores de empresas, pela internet", "Imprimir os arquivos", "Apagar os arquivos antigos"],1,"Na nuvem, os arquivos ficam em servidores e você acessa com sua conta, de qualquer aparelho."),
+ mk("g14",'rapida','Tecnologia',"facil","Nuvem","Qual destes é um exemplo de armazenamento na nuvem?",["Pasta Downloads do Chromebook", "Google Drive", "Pen drive", "Memória RAM"],1,"O Google Drive é nuvem. A pasta Downloads fica só naquele aparelho."),
+ mk("g15",'rapida','Tecnologia',"medio","Nuvem","Seu Chromebook quebrou. O que acontece com os trabalhos salvos no Google Drive?",["São perdidos para sempre", "Continuam guardados e podem ser abertos em outro aparelho", "Vão para a pasta Downloads", "Só voltam se o aparelho for consertado"],1,"Arquivos na nuvem não dependem do aparelho. Basta entrar com sua conta em outro."),
+ mk("g16",'rapida','Tecnologia',"medio","Nuvem","Qual destes serviços de nuvem é da Apple?",["OneDrive", "Dropbox", "iCloud", "Google Fotos"],2,"OneDrive é da Microsoft, iCloud é da Apple e Google Fotos é do Google."),
+ mk("g17",'rapida','Tecnologia',"medio","Nuvem","Por que o Chromebook tem pouco espaço interno?",["Porque é um aparelho antigo", "Porque quase tudo fica guardado no Google Drive", "Porque não aceita arquivos", "Porque só funciona sem internet"],1,"Como os arquivos ficam na nuvem, o Chromebook não precisa de muito espaço interno."),
+ mk("g18",'rapida','Tecnologia',"facil","Google Tradutor","Qual é o endereço do Google Tradutor?",["translate.google.com", "maps.google.com", "mail.google.com", "earth.google.com"],0,"Não é preciso ter conta para traduzir."),
+ mk("g19",'rapida','Tecnologia',"facil","Google Tradutor","No Google Tradutor, para que serve o ícone de alto-falante?",["Copiar a tradução", "Ler a tradução em voz alta", "Trocar os idiomas", "Salvar nos favoritos"],1,"O alto-falante ajuda a aprender a pronúncia."),
+ mk("g20",'rapida','Tecnologia',"medio","Google Tradutor","A expressão em inglês \"Break a leg!\" significa:",["Quebre a perna!", "Boa sorte!", "Cuidado!", "Corra!"],1,"Expressões não se traduzem palavra por palavra. \"Break a leg!\" deseja boa sorte."),
+ mk("g21",'rapida','Tecnologia',"medio","Google Tradutor","A expressão \"Piece of cake\" significa:",["Pedaço de bolo", "Algo muito fácil", "Hora do lanche", "Festa de aniversário"],1,"É uma expressão: quer dizer que algo é muito fácil."),
+ mk("g22",'rapida','Tecnologia',"facil","Glossário","O que é um backup?",["Um tipo de vírus", "Uma cópia de segurança de um arquivo", "Um atalho de teclado", "Um aplicativo de mensagens"],1,"Com um backup, você recupera o arquivo se o original se perder."),
+ mk("g23",'rapida','Tecnologia',"dificil","Glossário","O que é um driver?",["Um motorista de aplicativo", "Um programa que ensina o sistema a usar uma peça, como a impressora", "Uma peça física do computador", "Um tipo de cabo"],1,"Sem o driver, o sistema não sabe usar a peça corretamente."),
+ mk("g24",'rapida','Tecnologia',"facil","Glossário","Qual aparelho espalha a internet pelo Wi-Fi?",["Roteador", "Processador", "Scanner", "Projetor"],0,"O roteador recebe a internet do provedor e distribui pelo Wi-Fi."),
+ mk("g25",'rapida','Tecnologia',"facil","Glossário","Assistir a um vídeo no YouTube sem baixar o arquivo é um exemplo de:",["Upload", "Backup", "Streaming", "Spam"],2,"Streaming é assistir ou ouvir pela internet sem baixar."),
+ mk("g26",'rapida','Tecnologia',"medio","Glossário","O que é um data center?",["Uma loja de computadores", "Um prédio cheio de servidores, onde ficam os arquivos da nuvem", "Uma sala de informática da escola", "Um aplicativo de dados móveis"],1,"É nos data centers que a nuvem guarda os arquivos."),
+ mk("g27",'rapida','Tecnologia',"facil","Glossário","Uma receita de bolo, com passos em ordem, é um bom exemplo de:",["Algoritmo", "Hardware", "Spam", "Driver"],0,"Algoritmo é uma sequência de passos, em ordem, para resolver um problema."),
+ mk("g28",'rapida','Tecnologia',"medio","Glossário","Qual empresa fornece internet para a casa ou para a escola?",["Provedor", "Roteador", "Navegador", "Buscador"],0,"O provedor é a empresa. O roteador é o aparelho que espalha o sinal."),
+ mk("h01",'vf','Tecnologia',"facil","Google Drive","Compartilhar com \"Qualquer pessoa com o link\" permite que até desconhecidos abram o arquivo.",null,0,"Verdadeiro. Por isso, use essa opção só quando for necessário."),
+ mk("h02",'vf','Tecnologia',"facil","Google Apresentações","O Google Apresentações tem um botão de salvar que precisa ser clicado sempre.",null,1,"Falso. Ele salva sozinho."),
+ mk("h03",'vf','Tecnologia',"medio","Google Apresentações","O Google Apresentações consegue abrir e salvar arquivos do PowerPoint.",null,0,"Verdadeiro. Também é possível baixar em PowerPoint pelo menu Arquivo."),
+ mk("h04",'vf','Tecnologia',"facil","Google Apresentações","Uma boa apresentação usa muito texto e letras pequenas.",null,1,"Falso. Use pouco texto, letra grande e bom contraste."),
+ mk("h05",'vf','Tecnologia',"facil","Google Agenda","O Google Agenda pode avisar antes de uma prova ou entrega.",null,0,"Verdadeiro. O lembrete define quanto tempo antes avisar, como 10 minutos ou 1 dia."),
+ mk("h06",'vf','Tecnologia',"facil","Google Agenda","É recomendado colocar endereço e senha nos eventos do Google Agenda.",null,1,"Falso. Não coloque dados pessoais nos eventos."),
+ mk("h07",'vf','Tecnologia',"facil","Nuvem","Para acessar arquivos na nuvem é preciso de internet.",null,0,"Verdadeiro. Esse é um dos limites da nuvem."),
+ mk("h08",'vf','Tecnologia',"medio","Nuvem","Os arquivos da pasta Downloads ficam guardados na nuvem e aparecem em qualquer Chromebook.",null,1,"Falso. A pasta Downloads fica só naquele Chromebook. Salve os trabalhos no Drive."),
+ mk("h09",'vf','Tecnologia',"medio","Nuvem","Sincronizar significa manter o arquivo igual em todos os aparelhos.",null,0,"Verdadeiro. Uma mudança feita em um aparelho aparece nos outros."),
+ mk("h10",'vf','Tecnologia',"medio","Google Tradutor","É preciso ter conta Google para traduzir um texto no Google Tradutor.",null,1,"Falso. Não é preciso conta para traduzir."),
+ mk("h11",'vf','Tecnologia',"facil","Google Tradutor","O Google Tradutor sempre acerta, mesmo em frases longas e de duplo sentido.",null,1,"Falso. A tradução pode errar. Releia para ver se faz sentido."),
+ mk("h12",'vf','Tecnologia',"facil","Glossário","Spam são mensagens indesejadas, de propaganda ou golpe.",null,0,"Verdadeiro. Elas costumam cair na pasta Spam do Gmail."),
+ mk("i01",'assoc','Tecnologia',"medio","Google Agenda","Relacione cada visão do Google Agenda ao seu uso.",[["Dia", "Ver a rotina de hoje, hora por hora"], ["Semana", "Planejar os estudos dos sete dias"], ["Mês", "Ver provas e entregas do mês inteiro"], ["Agenda", "Lista dos próximos eventos"]],null,"Cada visão ajuda em um tipo de planejamento."),
+ mk("i02",'assoc','Tecnologia',"medio","Google Apresentações","Relacione cada recurso do Google Apresentações ao que ele faz.",[["Transição", "Efeito na troca entre slides"], ["Animação", "Faz um item aparecer aos poucos"], ["Notas do orador", "Texto que só você vê"], ["Layout", "Organização do slide, como duas colunas"]],null,"Use transições e animações com moderação."),
+ mk("i03",'assoc','Tecnologia',"dificil","Nuvem","Relacione cada serviço de nuvem à sua empresa.",[["Google Drive", "Google"], ["OneDrive", "Microsoft"], ["iCloud", "Apple"], ["Dropbox", "Dropbox"]],null,"Existem vários serviços de nuvem; na escola usamos o Google Drive."),
+ mk("i04",'assoc','Tecnologia',"medio","Google Tradutor","Relacione cada expressão em inglês ao seu significado.",[["Break a leg!", "Boa sorte!"], ["Piece of cake", "Algo muito fácil"], ["It is raining cats and dogs", "Está chovendo muito forte"]],null,"Expressões têm sentido próprio e não se traduzem palavra por palavra."),
+ mk("i05",'assoc','Tecnologia',"medio","Glossário","Relacione cada termo à sua definição.",[["Servidor", "Computador que guarda sites e arquivos"], ["URL", "Endereço de um site"], ["Link", "Texto ou botão que leva a outra página"], ["Login", "Entrar em uma conta com e-mail e senha"]],null,"Esses termos aparecem toda vez que usamos a internet."),
+ mk("i06",'assoc','Tecnologia',"facil","Glossário","Relacione cada termo à sua definição.",[["Anexo", "Arquivo enviado junto com e-mail ou atividade"], ["Aba", "Cada página aberta no navegador"], ["Célula", "Quadradinho da planilha"], ["Slide", "Cada tela de uma apresentação"]],null,"Cada termo vem de um aplicativo diferente."),
+ mk("j01",'surpresa','Tecnologia',"medio","Google Drive","Você precisa enviar um trabalho do Drive só para o professor. Qual é a forma mais segura?",["Postar o link num grupo público", "Compartilhar com o e-mail do professor, em acesso Restrito", "Liberar para qualquer pessoa com o link", "Mandar sua senha para ele abrir"],1,"Compartilhar com o e-mail da pessoa, em acesso Restrito, evita que outros abram o arquivo."),
+ mk("j02",'surpresa','Tecnologia',"medio","Google Agenda","O professor avisou que a prova de Tecnologia é na próxima sexta. Qual é a melhor atitude?",["Tentar lembrar de cabeça", "Criar o evento no Google Agenda, com lembrete, e marcar horários de estudo antes", "Anotar a senha no evento", "Esperar alguém avisar de novo"],1,"Criar o evento assim que o professor avisar e marcar horários de estudo ajuda a se organizar."),
+ mk("j03",'surpresa','Tecnologia',"dificil","Nuvem","Você salvou o trabalho na pasta Downloads do Chromebook da escola e, em casa, não encontrou o arquivo. Por quê?",["O arquivo foi apagado pelo professor", "A pasta Downloads fica só naquele Chromebook; o certo seria salvar no Drive", "A internet de casa está lenta", "O arquivo virou spam"],1,"Arquivos da pasta Downloads ficam no aparelho. No Drive, você abre de qualquer lugar."),
+ mk("j04",'surpresa','Tecnologia',"medio","Google Tradutor","Você usou o Google Tradutor para traduzir uma frase longa e o resultado ficou estranho. O que fazer?",["Entregar assim mesmo", "Reler, dividir em frases menores e conferir se faz sentido", "Trocar o idioma para japonês", "Desistir da atividade"],1,"Frases longas e de duplo sentido confundem o tradutor. Reler e conferir é essencial."),
+ mk("j05",'surpresa','Tecnologia',"medio","Nuvem","Um colega descobriu a senha de outro aluno. Qual é o risco, considerando a nuvem?",["Nenhum risco", "Ele pode acessar todos os arquivos da conta, de qualquer aparelho", "Ele só consegue ver o papel de parede", "O Chromebook desliga sozinho"],1,"Quem descobrir a senha acessa tudo. Use senha forte e ative a verificação em duas etapas."),
+ mk("k01",'final','Tecnologia',"medio","Apresentações e Sala de Aula","Seu grupo terminou uma apresentação no Google Apresentações. Qual é uma forma correta de entregar?",["Anexar o arquivo na atividade da Sala de Aula e clicar em Entregar", "Apagar a apresentação depois de apresentar", "Mandar a senha da conta ao professor", "Tirar foto da tela com o celular"],0,"Também é possível usar Compartilhar ou baixar em PDF ou PowerPoint."),
+ mk("k02",'final','Tecnologia',"dificil","Agenda, Meet e Sala de Aula","Como o Google Agenda se conecta a outros apps do Google?",["Não se conecta a nenhum app", "Pode incluir link do Meet e mostrar datas de entrega da Sala de Aula", "Só funciona com o Google Maps", "Apaga as atividades da Sala de Aula"],1,"Os apps do Google trabalham juntos com a mesma conta."),
+ mk("k03",'final','Tecnologia',"medio","Nuvem e segurança","Qual combinação de atitudes protege melhor seus arquivos na nuvem?",["Senha forte, verificação em duas etapas e clicar em Sair em computadores de outras pessoas", "Usar a senha 123456 em tudo", "Compartilhar tudo com qualquer pessoa com o link", "Deixar a conta aberta no computador da biblioteca"],0,"Essas atitudes impedem que outras pessoas acessem sua conta.")
+];
+
+const OLD=['s08','s09','s10','s11','s12','s13','s14','s15','s16','s17','s18','s19','s20','s21','s22'];
+const qsAll=()=>{let q=S.get('arena:q');if(!Array.isArray(q)){q=SEED.map(x=>JSON.parse(JSON.stringify(x)));S.set('arena:q',q);S.set('arena:seedv',3)}else if((S.get('arena:seedv')||0)<3){q=q.filter(x=>!OLD.includes(x.id));SEED.forEach(x=>{if(!q.some(y=>y.id===x.id))q.push(JSON.parse(JSON.stringify(x)))});S.set('arena:q',q);S.set('arena:seedv',3)}return q};
+const saveQs=q=>S.set('arena:q',q);
+const comp=c=>c?S.get('arena:c:'+String(c).toUpperCase()):null;
+const saveComp=c=>S.set('arena:c:'+c.code,c);
+const comps=()=>S.keys('arena:c:').map(k=>S.get(k)).filter(Boolean);
+const pkey=(code,pid)=>'arena:p:'+code+':'+pid;
+const players=c=>S.keys('arena:p:'+c+':').map(k=>S.get(k)).filter(Boolean);
+const savePl=p=>S.set(pkey(p.code,p.pid),p);
+const settings=()=>S.get('arena:s')||{pass:'arena2026',custom:false};
+const rank=ps=>[...ps].sort((a,b)=>b.score-a.score||b.correct-a.correct||a.time-b.time||a.joined-b.joined);
+const teamRank=(c,ps)=>{const m={};(c.teams||[]).forEach(t=>m[t]={name:t,score:0,correct:0,time:0,n:0});ps.forEach(p=>{const k=p.team||'Sem equipe';const t=m[k]||(m[k]={name:k,score:0,correct:0,time:0,n:0});t.score+=p.score;t.correct+=p.correct;t.time+=p.time;t.n++});return Object.values(m).sort((a,b)=>b.score-a.score||b.correct-a.correct||a.time-b.time)};
+
+/* ---------- interface geral ---------- */
+let view='home';
+function show(v){view=v;$$('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));window.scrollTo(0,0);if(v!=='play')stopTick();topRight()}
+function topRight(){const t=$('#topR');if(view==='prof')t.innerHTML='<button class="btn sm ghost" data-act="logout">Sair do painel</button>';else if(view==='play')t.innerHTML='<button class="btn sm ghost" data-act="leave">Sair da partida</button>';else t.innerHTML='<button class="btn sm ghost" data-act="rules">Regras</button>'}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
+function openModal(html){$('#mbox').innerHTML=html;$('#modal').classList.add('on');const f=$('#mbox input,#mbox select,#mbox textarea,#mbox button');f&&f.focus()}
+function closeModal(){$('#modal').classList.remove('on');$('#mbox').innerHTML='';onYes=null}
+let onYes=null;
+function ask(msg,fn,yes='Confirmar',detail=''){openModal(`<h2>${esc(msg)}</h2>${detail?`<p class="mut" style="margin-top:10px">${esc(detail)}</p>`:''}<div class="row" style="margin-top:22px"><button class="btn pri" data-act="yes">${esc(yes)}</button><button class="btn ghost" data-act="modal-close">Cancelar</button></div>`);onYes=fn}
+function rulesModal(){openModal(`<h2>Regras do jogo</h2>
+<p class="mut" style="margin:10px 0 16px">Cada estudante responde no seu ritmo. Quem soma mais pontos sobe no ranking.</p>
+<h3 style="margin-bottom:8px">Os cinco desafios</h3>
+<div class="grid3" style="margin-bottom:18px">
+<div class="card"><b>Resposta rápida</b><p class="mut small">Múltipla escolha com cronômetro.</p></div>
+<div class="card"><b>Verdadeiro ou falso</b><p class="mut small">A afirmação está certa ou errada?</p></div>
+<div class="card"><b>Associação</b><p class="mut small">Ligue cada conceito à sua definição.</p></div>
+<div class="card"><b>Desafio surpresa</b><p class="mut small">Situações-problema para interpretar.</p></div>
+<div class="card"><b>Rodada final</b><p class="mut small">Perguntas que misturam as áreas.</p></div></div>
+<h3 style="margin-bottom:8px">Pontuação</h3>
+<table><tbody>
+<tr><td>Resposta correta</td><td class="n"><b>100 pts</b></td></tr>
+<tr><td>Resposta incorreta</td><td class="n">0 pts</td></tr>
+<tr><td>Desafio surpresa (bônus)</td><td class="n"><b>150 pts</b></td></tr>
+<tr><td>Rodada final</td><td class="n"><b>200 pts</b></td></tr>
+<tr><td>A cada 3 acertos seguidos</td><td class="n"><b>+50 pts</b></td></tr></tbody></table>
+<p class="mut small" style="margin-top:12px">A velocidade não dá pontos extras. Ela só serve para desempatar quem tem a mesma pontuação e o mesmo número de acertos. Associação e Desafio surpresa têm 50% a mais de tempo para leitura.</p>
+<div class="row" style="margin-top:18px"><button class="btn pri" data-act="modal-close">Entendi</button></div>`)}
+
+/* ---------- professor ---------- */
+let ptab='comps',pcode=null,rtab='ind',prevPos={};
+const ST={aguardando:['Aguardando início',''],ativa:['Em andamento','g'],pausada:['Pausada','y'],encerrada:['Encerrada','r']};
+function goProf(){if(SS.get('auth'))renderProf('comps');else{show('login');$('#pw').value='';$('#l-err').textContent='';$('#pwHint').textContent='';$('#pw').focus()}}
+function renderProf(tab,code){ptab=tab;if(code)pcode=code;if(view!=='prof')show('prof');else window.scrollTo(0,0);
+ $$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===(tab==='painel'?'comps':tab)));
+ const B=$('#profBody');
+ if(tab==='comps')B.innerHTML=compsHTML();
+ else if(tab==='nova'){B.innerHTML=novaHTML();initNova()}
+ else if(tab==='banco'){B.innerHTML=bancoHTML();renderBank()}
+ else if(tab==='config')B.innerHTML=configHTML();
+ else if(tab==='painel'){prevPos={};B.innerHTML=painelHTML(pcode);celebrate()}
+}
+function compsHTML(){const cs=comps().sort((a,b)=>b.created-a.created);
+ return `<div class="row between" style="margin-bottom:18px"><h2>Suas competições</h2><button class="btn pri" data-act="ptab" data-tab="nova">+ Nova competição</button></div>`+(cs.length?`<div class="grid2">${cs.map(c=>{const st=ST[c.status]||ST.aguardando,n=players(c.code).length;return `<article class="card"><div class="row between"><span class="pill ${st[1]}">${st[0]}</span><span class="code">${esc(c.code)}</span></div><h3 style="margin:14px 0 6px">${esc(c.name)}</h3><p class="mut small">${esc(c.cats.join(' · '))}<br>${c.qs.length} perguntas · ${c.mode==='equipes'?'Por equipes':'Individual'} · ${n} participante${n===1?'':'s'}${c.turmas.length?'<br>Turmas: '+esc(c.turmas.join(', ')):''}</p><div class="row" style="margin-top:12px"><button class="btn sm pri" data-act="painel" data-code="${esc(c.code)}">Abrir painel ao vivo</button><button class="btn sm danger" data-act="del-comp" data-code="${esc(c.code)}">Excluir</button></div></article>`}).join('')}</div>`:`<div class="card center" style="padding:40px"><h3>Nenhuma competição criada ainda</h3><p class="mut" style="margin:10px 0 18px">O banco já vem com 145 perguntas de Tecnologia, feitas a partir do seu site para você testar.</p><button class="btn yel big" data-act="ptab" data-tab="nova">Criar a primeira competição</button></div>`)}
+function newCode(){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let c;do{c='';for(let i=0;i<5;i++)c+=A[Math.floor(Math.random()*A.length)]}while(comp(c));return c}
+let nqSel=new Set();
+function novaHTML(){nqSel=new Set();return `<form id="fNova" class="card" novalidate>
+<h2 style="margin-bottom:20px">Nova competição</h2>
+<div class="grid2"><div class="field"><label for="n-name">Nome da competição</label><input id="n-name" maxlength="60" placeholder="Ex.: Desafio do 4º bimestre"></div>
+<div class="field"><label for="n-code">Código de acesso para os alunos</label><div class="row" style="flex-wrap:nowrap"><input id="n-code" class="codein" value="${newCode()}" maxlength="8"><button type="button" class="btn sm" data-act="gen-code">Gerar outro</button></div></div></div>
+<div class="field"><label>Categorias</label><div class="chk" id="n-cats">${CATS.map(c=>`<label><input type="checkbox" value="${c}" checked> ${c}</label>`).join('')}</div></div>
+<div class="field"><label>Modalidades de desafio</label><div class="chk" id="n-modes">${MORDER.map(k=>`<label><input type="checkbox" value="${k}" checked> ${MODES[k].n}</label>`).join('')}</div></div>
+<div class="grid2"><div class="field"><label for="n-turmas">Turmas participantes</label><input id="n-turmas" placeholder="Ex.: EJA 1, 8º A, 9º B"><p class="mut small" style="margin-top:4px">Separe as turmas por vírgula.</p></div>
+<div class="field"><label for="n-num">Quantidade de perguntas</label><input id="n-num" type="number" min="1" max="60" value="10"></div>
+<div class="field"><label for="n-time">Tempo para responder</label><select id="n-time"><option value="30">30 segundos</option><option value="45">45 segundos</option><option value="60" selected>60 segundos</option><option value="90">90 segundos</option><option value="120">2 minutos</option><option value="0">Sem limite de tempo</option></select></div></div>
+<div class="field"><label>Modo de jogo</label><div class="chk"><label><input type="radio" name="n-mode" value="individual" checked> Individual</label><label><input type="radio" name="n-mode" value="equipes"> Por equipes</label></div></div>
+<div class="field" id="n-teamsF" hidden><label for="n-teams">Nomes das equipes</label><input id="n-teams" value="Equipe Azul, Equipe Roxa, Equipe Amarela"></div>
+<div class="field"><div class="chk"><label><input type="checkbox" id="n-exp" checked> Mostrar explicação curta após cada resposta</label></div></div>
+<div class="field"><label>Perguntas</label><div class="row"><div class="chk"><label><input type="radio" name="n-sel" value="auto" checked> Sortear do banco</label><label><input type="radio" name="n-sel" value="manual"> Escolher uma a uma</label></div><button type="button" class="btn sm" data-act="q-new" data-from="nova">+ Criar pergunta agora</button></div></div>
+<p class="mut small" id="nqInfo"></p>
+<div id="nqWrap" hidden><div id="nqList" class="nqlist"></div></div>
+<p class="err" id="n-err" role="alert"></p>
+<div class="row" style="margin-top:8px"><button class="btn pri big" type="submit">Criar competição</button><button type="button" class="btn ghost" data-act="ptab" data-tab="comps">Cancelar</button></div></form>`}
+const checked=sel=>$$(sel+' input:checked').map(i=>i.value);
+function nqPool(){const cats=checked('#n-cats'),modes=checked('#n-modes');return qsAll().filter(q=>modes.includes(q.mode)&&(cats.includes(q.cat)||q.cat==='Interdisciplinar'))}
+function renderNq(){const pool=nqPool(),man=$('input[name=n-sel]:checked').value==='manual';
+ $('#nqWrap').hidden=!man;
+ if(man){$('#nqList').innerHTML=pool.length?pool.map(q=>`<label><input type="checkbox" value="${esc(q.id)}" ${nqSel.has(q.id)?'checked':''}><span><span class="pill">${esc(MODES[q.mode].n)}</span> <span class="pill p">${esc(q.cat)}</span><br>${esc(q.text)}</span></label>`).join(''):'<p class="mut">Nenhuma pergunta para essa seleção.</p>';
+  $('#nqInfo').textContent=`${nqSel.size} pergunta(s) escolhida(s) de ${pool.length} disponíveis.`}
+ else $('#nqInfo').textContent=`${pool.length} perguntas disponíveis no banco para essa seleção. Serão sorteadas até ${$('#n-num').value||0}, na ordem das modalidades (rodada final por último).`}
+function initNova(){const f=$('#fNova');
+ f.addEventListener('change',e=>{if(e.target.name==='n-mode')$('#n-teamsF').hidden=e.target.value!=='equipes';if(e.target.closest('#nqList')){e.target.checked?nqSel.add(e.target.value):nqSel.delete(e.target.value)}renderNq()});
+ $('#n-num').addEventListener('input',renderNq);
+ f.addEventListener('submit',e=>{e.preventDefault();createComp()});renderNq()}
+function createComp(){const err=$('#n-err'),name=$('#n-name').value.trim(),code=$('#n-code').value.trim().toUpperCase(),cats=checked('#n-cats'),modes=checked('#n-modes'),num=Math.max(1,Math.min(60,parseInt($('#n-num').value)||10)),mode=$('input[name=n-mode]:checked').value;
+ if(!name)return err.textContent='Dê um nome para a competição.';
+ if(!/^[A-Z0-9]{4,8}$/.test(code))return err.textContent='O código deve ter de 4 a 8 letras ou números.';
+ if(comp(code))return err.textContent='Esse código já está em uso. Gere outro.';
+ if(!cats.length)return err.textContent='Escolha pelo menos uma categoria.';
+ if(!modes.length)return err.textContent='Escolha pelo menos uma modalidade.';
+ let chosen;const pool=nqPool();
+ if($('input[name=n-sel]:checked').value==='manual')chosen=pool.filter(q=>nqSel.has(q.id));
+ else{const by={};MORDER.forEach(m=>by[m]=shuffle(pool.filter(q=>q.mode===m)));chosen=[];let added=true;while(chosen.length<num&&added){added=false;for(const m of MORDER){if(chosen.length>=num)break;if(by[m]&&by[m].length){chosen.push(by[m].shift());added=true}}}}
+ chosen.sort((a,b)=>MORDER.indexOf(a.mode)-MORDER.indexOf(b.mode));
+ if(!chosen.length)return err.textContent='Nenhuma pergunta selecionada. Cadastre ou escolha perguntas.';
+ const teams=mode==='equipes'?$('#n-teams').value.split(',').map(s=>s.trim()).filter(Boolean):[];
+ if(mode==='equipes'&&teams.length<2)return err.textContent='Informe pelo menos duas equipes.';
+ const c={code,name,cats,modes,turmas:$('#n-turmas').value.split(',').map(s=>s.trim()).filter(Boolean),time:+$('#n-time').value,mode,teams,showExp:$('#n-exp').checked,qs:JSON.parse(JSON.stringify(chosen)),status:'aguardando',created:Date.now()};
+ saveComp(c);toast(`Competição criada! Código: ${code}`+(chosen.length<num?` (${chosen.length} perguntas disponíveis)`:''));renderProf('painel',code)}
+
+function rankRows(r,{me,max,kind,prev}={}){return r.slice(0,max||r.length).map((p,i)=>{const pos=i+1,key=kind==='eq'?'t:'+p.name:p.pid,up=prev&&prev[key]&&prev[key]>pos;if(prev)prev['_'+key]=pos;return `<div class="rk ${pos<=3?'r'+pos:''} ${me&&p.pid===me?'me':''} ${up?'up':''}"><span class="pos">${pos}º</span>${kind==='eq'?teamAv(p.name):av(p.av)}<span><b>${esc(p.name)}</b><span class="sub" style="display:block">${kind==='eq'?`${p.n} integrante${p.n===1?'':'s'} · ${p.correct} acertos`:`${esc(p.turma)}${p.team?' · '+esc(p.team):''} · ${p.correct} acerto${p.correct===1?'':'s'}`}</span></span><span class="sc">${p.score} pts</span></div>`}).join('')}
+function commitPrev(prev){Object.keys(prev).forEach(k=>{if(k[0]==='_'){prev[k.slice(1)]=prev[k];delete prev[k]}})}
+function painelHTML(code){const c=comp(code);if(!c)return '<div class="card"><p>Competição não encontrada.</p><button class="btn" data-act="ptab" data-tab="comps">Voltar</button></div>';
+ const ps=players(code),r=rank(ps),now=Date.now(),st=ST[c.status]||ST.aguardando,on=ps.filter(p=>now-p.seen<15000).length;
+ const ctr=c.status==='aguardando'?`<button class="btn yel big" data-act="c-start">Iniciar competição</button>`:c.status==='ativa'?`<button class="btn big" data-act="c-pause">Pausar</button><button class="btn big danger" data-act="c-end">Encerrar</button>`:c.status==='pausada'?`<button class="btn yel big" data-act="c-resume">Retomar</button><button class="btn big danger" data-act="c-end">Encerrar</button>`:`<button class="btn pri" data-act="c-podium">Ver pódio em tela cheia</button>`;
+ let rk;if(rtab==='eq'&&c.mode==='equipes'){rk=rankRows(teamRank(c,ps),{kind:'eq',prev:prevPos})}else rk=rankRows(r,{prev:prevPos});commitPrev(prevPos);
+ return `<button class="btn ghost sm" data-act="ptab" data-tab="comps">← Todas as competições</button>
+<div class="card" style="margin-top:12px"><div class="row between" style="align-items:flex-start;gap:20px"><div><span class="pill ${st[1]}">${st[0]}</span><h2 style="margin:10px 0 6px">${esc(c.name)}</h2><p class="mut small">${esc(c.cats.join(' · '))} · ${c.qs.length} perguntas · ${c.time?c.time+' s por pergunta':'sem limite de tempo'} · ${c.mode==='equipes'?'Por equipes: '+esc(c.teams.join(', ')):'Individual'}${c.turmas.length?' · Turmas: '+esc(c.turmas.join(', ')):''}</p></div>
+<div style="text-align:right"><span class="mut small">Código para os alunos</span><div class="bigcode">${esc(c.code)}</div></div></div>
+<div class="row" style="margin-top:18px">${ctr}</div></div>
+${c.status==='encerrada'?resultsHTML(c,ps):''}
+<div class="live">
+<div class="card"><div class="row between" style="margin-bottom:12px"><h3>Participantes</h3><span class="pill g">${on} conectado${on===1?'':'s'} · ${ps.length} no total</span></div>
+<div class="plist">${ps.length?[...ps].sort((a,b)=>a.joined-b.joined).map(p=>`<div class="pl"><span class="dot ${now-p.seen<15000?'on':''}" title="${now-p.seen<15000?'Conectado':'Desconectado'}"></span>${av(p.av)}<span class="nm">${esc(p.name)}<span class="sub mut small" style="display:block;font-weight:400">${esc(p.turma)}${p.team?' · '+esc(p.team):''}</span></span><span class="pill">${Math.min(p.idx,c.qs.length)}/${c.qs.length}</span></div>`).join(''):`<p class="mut">Ninguém entrou ainda. Mostre o código <b class="code" style="font-size:18px">${esc(c.code)}</b> para a turma.</p>`}</div></div>
+<div class="card"><div class="row between" style="margin-bottom:12px"><h3>Ranking ao vivo</h3>${c.mode==='equipes'?`<div class="chk"><button class="btn sm ${rtab==='ind'?'pri':''}" data-act="rtab" data-r="ind">Individual</button><button class="btn sm ${rtab==='eq'?'pri':''}" data-act="rtab" data-r="eq">Equipes</button></div>`:''}</div>
+${rk||'<p class="mut">O ranking aparece quando os alunos começarem a responder.</p>'}</div></div>`}
+function podiumHTML(items,kind){if(!items.length)return '<p class="mut center">Sem participantes.</p>';const top=[items[1],items[0],items[2]];return `<div class="podium">${top.map((it,k)=>{const place=[2,1,3][k];if(!it)return '<div></div>';return `<div class="pod p${place}">${kind==='eq'?teamAv(it.name,'lg'):av(it.av,'lg')}<b class="pn">${esc(it.name)}</b><span class="ps">${it.score} pts</span><div class="bar">${place}º</div></div>`}).join('')}</div>`}
+function summaryHTML(c,ps){const n=ps.length,tot=ps.reduce((s,p)=>s+p.ans.length,0),ok=ps.reduce((s,p)=>s+p.correct,0);let hard=null;c.qs.forEach(q=>{let a=0,b=0;ps.forEach(p=>p.ans.forEach(x=>{if(x.qid===q.id){a++;if(x.ok)b++}}));if(a&&(!hard||b/a<hard.r))hard={q,r:b/a}});
+ return `<div class="grid3" style="margin-top:18px"><div class="stat"><b>${n}</b><span>participantes</span></div><div class="stat"><b>${tot?Math.round(ok/tot*100):0}%</b><span>de acertos na turma</span></div><div class="stat"><b>${n?Math.round(ps.reduce((s,p)=>s+p.score,0)/n):0}</b><span>pontos em média</span></div></div>${hard?`<p class="mut small" style="margin-top:12px">Pergunta com menos acertos (${Math.round(hard.r*100)}%): <b style="color:var(--ink)">${esc(hard.q.text)}</b></p>`:''}`}
+function resultsHTML(c,ps){const r=rank(ps);return `<div class="card" style="margin-top:16px"><h2 class="center">Pódio${c.mode==='equipes'?' individual':''}</h2>${podiumHTML(r)}${c.mode==='equipes'?`<h2 class="center" style="margin-top:28px">Pódio das equipes</h2>${podiumHTML(teamRank(c,ps),'eq')}`:''}${summaryHTML(c,ps)}
+<h3 style="margin:22px 0 10px">Resultado completo</h3><div class="scroll"><table><thead><tr><th>Pos.</th><th>Participante</th><th>Turma</th>${c.mode==='equipes'?'<th>Equipe</th>':''}<th class="n">Pontos</th><th class="n">Acertos</th><th class="n">Tempo nos acertos</th></tr></thead><tbody>${r.map((p,i)=>`<tr><td><b>${i+1}º</b></td><td>${esc(p.name)}</td><td>${esc(p.turma)}</td>${c.mode==='equipes'?`<td>${esc(p.team)}</td>`:''}<td class="n"><b>${p.score}</b></td><td class="n">${p.correct}/${c.qs.length}</td><td class="n">${fmt(p.time)}</td></tr>`).join('')}</tbody></table></div><p class="mut small" style="margin-top:8px">O tempo só desempata quem tem a mesma pontuação e o mesmo número de acertos.</p></div>`}
+
+/* banco de perguntas */
+function bancoHTML(){return `<div class="row between" style="margin-bottom:16px"><h2>Banco de perguntas</h2><button class="btn pri" data-act="q-new">+ Nova pergunta</button></div>
+<div class="card" style="margin-bottom:16px"><div class="grid3"><div><label for="f-cat">Categoria</label><select id="f-cat"><option value="">Todas</option>${ALLCATS.map(c=>`<option>${c}</option>`).join('')}</select></div><div><label for="f-mode">Modalidade</label><select id="f-mode"><option value="">Todas</option>${MORDER.map(k=>`<option value="${k}">${MODES[k].n}</option>`).join('')}</select></div><div><label for="f-diff">Dificuldade</label><select id="f-diff"><option value="">Todas</option>${Object.entries(DIFF).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div><div><label for="f-q">Assunto ou palavra</label><input id="f-q" type="search" placeholder="Ex.: atalhos"></div></div></div>
+<p class="mut small" id="bankCount"></p><div id="bankList" class="grid2"></div>`}
+function renderBank(){const fc=$('#f-cat').value,fm=$('#f-mode').value,fd=$('#f-diff').value,fq=$('#f-q').value.trim().toLowerCase();
+ const list=qsAll().filter(q=>(!fc||q.cat===fc)&&(!fm||q.mode===fm)&&(!fd||q.diff===fd)&&(!fq||(q.subj+' '+q.text).toLowerCase().includes(fq)));
+ $('#bankCount').textContent=`${list.length} pergunta${list.length===1?'':'s'}`;
+ $('#bankList').innerHTML=list.length?list.map(q=>`<article class="card qitem"><div class="row"><span class="pill">${esc(MODES[q.mode]?.n)}</span><span class="pill p">${esc(q.cat)}</span><span class="pill ${q.diff==='dificil'?'r':q.diff==='medio'?'y':'g'}">${esc(DIFF[q.diff])}</span><span class="pill y">${+q.pts} pts</span></div><p class="t">${esc(q.text)}</p>${q.img&&q.img.startsWith('data:image/')?`<img class="qthumb" src="${q.img}" alt="">`:''}<p class="mut small">Assunto: ${esc(q.subj||'—')}</p><div class="row"><button class="btn sm" data-act="q-edit" data-id="${esc(q.id)}">Editar</button><button class="btn sm danger" data-act="q-del" data-id="${esc(q.id)}">Excluir</button></div></article>`).join(''):'<p class="mut">Nenhuma pergunta encontrada com esses filtros.</p>'}
+let edImg='',edFrom='',edId=null;
+function openEditor(q,from){edFrom=from||'';edId=q?q.id:null;edImg=q?.img||'';
+ openModal(`<form id="fQ" novalidate><h2 style="margin-bottom:18px">${q?'Editar pergunta':'Nova pergunta'}</h2>
+<div class="grid3"><div class="field"><label for="qe-mode">Modalidade</label><select id="qe-mode">${MORDER.map(k=>`<option value="${k}">${MODES[k].n}</option>`).join('')}</select></div><div class="field"><label for="qe-cat">Categoria</label><select id="qe-cat">${ALLCATS.map(c=>`<option>${c}</option>`).join('')}</select></div><div class="field"><label for="qe-diff">Dificuldade</label><select id="qe-diff">${Object.entries(DIFF).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div><div class="field"><label for="qe-subj">Assunto</label><input id="qe-subj" maxlength="40"></div><div class="field"><label for="qe-pts">Pontuação</label><input id="qe-pts" type="number" min="0" max="1000" step="10"></div></div>
+<div class="field"><label for="qe-text" id="qe-tl">Enunciado</label><textarea id="qe-text" maxlength="500"></textarea></div>
+<div class="field" id="qe-mc"><label>Alternativas <span class="mut small">(marque a correta)</span></label>${[0,1,2,3].map(i=>`<div class="optrow"><input type="radio" name="qe-ans" value="${i}" aria-label="Alternativa ${'ABCD'[i]} é a correta"><input id="qe-o${i}" maxlength="160" placeholder="Alternativa ${'ABCD'[i]}"></div>`).join('')}</div>
+<div class="field" id="qe-vf"><label>A afirmação é:</label><div class="chk"><label><input type="radio" name="qe-vfa" value="0"> Verdadeira</label><label><input type="radio" name="qe-vfa" value="1"> Falsa</label></div></div>
+<div class="field" id="qe-as"><label>Pares para associar <span class="mut small">(mínimo 3)</span></label>${[0,1,2,3,4].map(i=>`<div class="pairrow"><input id="qe-a${i}" maxlength="60" placeholder="Conceito ${i+1}"><input id="qe-b${i}" maxlength="120" placeholder="Definição ${i+1}"></div>`).join('')}</div>
+<div class="field"><label for="qe-exp">Explicação da resposta correta</label><textarea id="qe-exp" maxlength="400"></textarea></div>
+<div class="field"><label for="qe-img">Imagem (opcional)</label><input id="qe-img" type="file" accept="image/*"><div class="row" id="qe-prevW" style="margin-top:8px"></div></div>
+<p class="err" id="qe-err" role="alert"></p>
+<div class="row"><button class="btn pri" type="submit">Salvar pergunta</button><button type="button" class="btn ghost" data-act="modal-close">Cancelar</button></div></form>`);
+ const d=q||{mode:'rapida',cat:CATS[0],diff:'facil',subj:'',pts:100,text:'',opts:['','','',''],ans:null,pairs:[],exp:''};
+ $('#qe-mode').value=d.mode;$('#qe-cat').value=d.cat;$('#qe-diff').value=d.diff;$('#qe-subj').value=d.subj||'';$('#qe-pts').value=d.pts;$('#qe-text').value=d.text;$('#qe-exp').value=d.exp||'';
+ if(d.mode==='vf'){const r=$(`input[name=qe-vfa][value="${d.ans}"]`);r&&(r.checked=true)}
+ else if(d.mode!=='assoc'){(d.opts||[]).forEach((o,i)=>{const el=$('#qe-o'+i);el&&(el.value=o)});const r=$(`input[name=qe-ans][value="${d.ans}"]`);r&&(r.checked=true)}
+ (d.pairs||[]).forEach((p,i)=>{if(i<5){$('#qe-a'+i).value=p[0];$('#qe-b'+i).value=p[1]}});
+ qeMode(false);imgPrev();
+ $('#qe-mode').addEventListener('change',()=>qeMode(true));
+ $('#qe-img').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,640/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);edImg=cv.toDataURL('image/jpeg',.8);imgPrev()};im.onerror=()=>toast('Não foi possível ler essa imagem.');im.src=rd.result};rd.readAsDataURL(f)});
+ $('#fQ').addEventListener('submit',e=>{e.preventDefault();saveQuestion()})}
+function imgPrev(){$('#qe-prevW').innerHTML=edImg?`<img src="${edImg}" class="qthumb" alt="Prévia"><button type="button" class="btn sm danger" data-act="img-rm">Remover imagem</button>`:''}
+function qeMode(setPts){const m=$('#qe-mode').value;$('#qe-mc').hidden=m==='vf'||m==='assoc';$('#qe-vf').hidden=m!=='vf';$('#qe-as').hidden=m!=='assoc';$('#qe-tl').textContent=m==='surpresa'?'Situação-problema':m==='vf'?'Afirmação':m==='assoc'?'Instrução':'Enunciado';if(setPts)$('#qe-pts').value=MODES[m].pts;if(m==='final'&&setPts)$('#qe-cat').value='Interdisciplinar'}
+function saveQuestion(){const err=$('#qe-err'),m=$('#qe-mode').value,text=$('#qe-text').value.trim();
+ if(!text)return err.textContent='Escreva o enunciado.';
+ const q={id:edId||'q'+uid(),mode:m,cat:$('#qe-cat').value,diff:$('#qe-diff').value,subj:$('#qe-subj').value.trim(),text,opts:[],pairs:[],ans:null,exp:$('#qe-exp').value.trim(),img:edImg,pts:Math.max(0,parseInt($('#qe-pts').value)||MODES[m].pts)};
+ if(m==='vf'){const r=$('input[name=qe-vfa]:checked');if(!r)return err.textContent='Marque se a afirmação é verdadeira ou falsa.';q.opts=['Verdadeiro','Falso'];q.ans=+r.value}
+ else if(m==='assoc'){for(let i=0;i<5;i++){const a=$('#qe-a'+i).value.trim(),b=$('#qe-b'+i).value.trim();if(a&&b)q.pairs.push([a,b]);else if(a||b)return err.textContent=`Complete o par ${i+1} ou deixe-o vazio.`}if(q.pairs.length<3)return err.textContent='Cadastre pelo menos 3 pares.'}
+ else{q.opts=[0,1,2,3].map(i=>$('#qe-o'+i).value.trim());if(q.opts.some(o=>!o))return err.textContent='Preencha as quatro alternativas.';const r=$('input[name=qe-ans]:checked');if(!r)return err.textContent='Marque qual alternativa é a correta.';q.ans=+r.value}
+ const all=qsAll(),i=all.findIndex(x=>x.id===q.id);i>=0?all[i]=q:all.unshift(q);saveQs(all);closeModal();toast('Pergunta salva.');
+ if(edFrom==='nova'&&$('#fNova')){nqSel.add(q.id);renderNq()}else if(ptab==='banco')renderBank()}
+
+function configHTML(){return `<div class="grid2"><form class="card" id="fPass"><h2 style="margin-bottom:16px">Senha do painel</h2><div class="field"><label for="cp-old">Senha atual</label><input id="cp-old" type="password"></div><div class="field"><label for="cp-new">Nova senha</label><input id="cp-new" type="password" minlength="4"></div><p class="err" id="cp-err"></p><button class="btn pri" type="submit">Alterar senha</button></form>
+<div class="card"><h2 style="margin-bottom:12px">Backup do banco</h2><p class="mut small">Copie o texto para guardar suas perguntas ou levar para outro computador. Para importar, cole um backup e clique em Importar.</p><textarea id="bk" style="min-height:140px;font-size:13px"></textarea><div class="row" style="margin-top:10px"><button class="btn sm" data-act="bk-export">Gerar backup</button><button class="btn sm" data-act="bk-copy">Copiar</button><button class="btn sm pri" data-act="bk-import">Importar</button><button class="btn sm ghost" data-act="bk-seed">Restaurar exemplos</button></div></div></div>`}
+
+/* ---------- aluno ---------- */
+let selAv=0,me=SS.get('me');
+function goJoin(code){show('join');$('#j-err').textContent='';$('#j-av').innerHTML=AV.map((_,i)=>`<button type="button" class="avbtn ${i===selAv?'on':''}" data-act="av" data-i="${i}" aria-label="Avatar ${i+1}">${av(i)}</button>`).join('');if(code)$('#j-code').value=code.toUpperCase();lookupJoin();($('#j-code').value?$('#j-name'):$('#j-code')).focus()}
+function lookupJoin(){const code=$('#j-code').value.trim().toUpperCase(),c=comp(code),info=$('#j-info');
+ $('#j-teamF').hidden=true;$('#j-turmas').innerHTML='';
+ if(!code){info.textContent='';return}
+ if(!c){info.textContent=code.length>=4?'Código não encontrado. Confira com o professor.':'';info.style.color='';return}
+ info.style.color='var(--yel)';info.textContent=`${c.name} · ${c.status==='encerrada'?'competição encerrada':ST[c.status][0].toLowerCase()}`;
+ $('#j-turmas').innerHTML=c.turmas.map(t=>`<option value="${esc(t)}">`).join('');
+ if(c.mode==='equipes'){$('#j-teamF').hidden=false;const cur=$('#j-team').value;$('#j-team').innerHTML=c.teams.map(t=>`<option>${esc(t)}</option>`).join('');if(c.teams.includes(cur))$('#j-team').value=cur}}
+function joinSubmit(){const err=$('#j-err'),code=$('#j-code').value.trim().toUpperCase(),c=comp(code),name=$('#j-name').value.trim().replace(/\s+/g,' '),turma=$('#j-turma').value.trim();
+ if(!c)return err.textContent='Código não encontrado.';if(c.status==='encerrada')return err.textContent='Essa competição já foi encerrada.';if(!name)return err.textContent='Digite seu nome.';if(!turma)return err.textContent='Informe sua turma.';
+ const team=c.mode==='equipes'?$('#j-team').value:'';
+ let p=players(code).find(x=>x.name.toLowerCase()===name.toLowerCase()&&x.turma.toLowerCase()===turma.toLowerCase());
+ if(p){p.av=selAv;if(team)p.team=team;p.seen=Date.now()}else p={pid:uid(),code,name,turma,av:selAv,team,score:0,correct:0,idx:0,streak:0,time:0,ans:[],joined:Date.now(),seen:Date.now()};
+ savePl(p);me={code,pid:p.pid};SS.set('me',me);fb=null;T=null;show('play');renderPlay()}
+
+let T=null,fb=null,lastSt=null;
+const myP=()=>me?S.get(pkey(me.code,me.pid)):null;
+function stopTick(){if(T&&T.iv){clearInterval(T.iv);T.iv=null}}
+const qTotal=(c,q)=>+c.time?c.time*((q.mode==='assoc'||q.mode==='surpresa')?1.5:1)*1000:0;
+function hudHTML(c,p){const r=rank(players(c.code)),pos=r.findIndex(x=>x.pid===p.pid)+1,q=c.qs[Math.min(fb?fb.qi:p.idx,c.qs.length-1)];
+ return `<div class="who">${av(p.av,'lg')}<div><b>${esc(p.name)}</b><span class="mut small">${esc(c.name)}${p.team?' · '+esc(p.team):''}</span><br><span class="pill p" style="margin-top:4px">${esc(q.cat)} · ${esc(MODES[q.mode].n)}</span></div></div>
+<div class="stat"><b>${p.score}</b><span>pontos</span></div><div class="stat"><b>${pos||'–'}º</b><span>de ${r.length} no ranking</span></div><div class="stat"><b>${Math.max(0,c.qs.length-p.idx)}</b><span>perguntas restantes</span></div>`}
+function renderPlay(){stopTick();const c=me&&comp(me.code),p=myP();
+ if(!c||!p){SS.del('me');me=null;show('home');toast('Competição não encontrada.');return}
+ lastSt=c.status;$('#hud').innerHTML=hudHTML(c,p);const M=$('#stage');
+ if(c.status==='encerrada'){M.innerHTML=endHTML(c,p);celebrate();return}
+ if(c.status==='aguardando'){M.innerHTML=lobbyHTML(c,p);return}
+ if(c.status==='pausada'){M.innerHTML=`<div class="card qcard center" style="padding:48px 20px"><h2 class="pulse">Competição pausada</h2><p class="mut" style="margin-top:12px">O professor pausou o jogo. Seu tempo também está parado — aguarde.</p></div>`;return}
+ if(fb){M.innerHTML=questionHTML(c,c.qs[fb.qi]);return}
+ if(p.idx>=c.qs.length){M.innerHTML=doneHTML(c,p);return}
+ const q=c.qs[p.idx];
+ if(!T||T.qi!==p.idx){const tot=qTotal(c,q);T={qi:p.idx,total:tot,left:tot,used:0,order:q.mode==='assoc'?shuffle(q.pairs.map((_,i)=>i)):null,map:{},selL:null}}
+ M.innerHTML=questionHTML(c,q);
+ T.last=performance.now();T.iv=setInterval(()=>tick(c,q),200)}
+function tick(c,q){const now=performance.now(),dt=now-T.last;T.last=now;T.used+=dt;if(!T.total)return;T.left-=dt;const b=$('#tbar'),s=$('#tsec');if(b){b.style.width=Math.max(0,T.left/T.total*100)+'%';b.parentElement.classList.toggle('low',T.left<5000)}if(s)s.textContent=Math.max(0,Math.ceil(T.left/1000))+' s';if(T.left<=0)answer(false,{timeout:true})}
+function lobbyHTML(c,p){const ps=players(c.code);return `<div class="card qcard center" style="padding:40px 20px"><h2>Você está na arena!</h2><p class="mut" style="margin:10px 0 22px" ><span class="pulse">Aguardando o professor iniciar a competição…</span></p><div class="row" style="justify-content:center;gap:8px">${ps.map(x=>`<span title="${esc(x.name)}">${av(x.av)}</span>`).join('')}</div><p class="mut small" style="margin-top:10px">${ps.length} participante${ps.length===1?'':'s'} na sala</p><p style="margin-top:20px">${c.qs.length} perguntas · ${c.time?c.time+' segundos por pergunta':'sem limite de tempo'}</p><button class="btn ghost sm" data-act="rules" style="margin-top:12px">Rever as regras</button></div>`}
+function questionHTML(c,q){const rev=!!fb,n=(rev?fb.qi:T.qi)+1;
+ let body='';
+ if(q.mode==='assoc'){
+  if(!rev){const pairedR={};Object.entries(T.map).forEach(([l,r])=>pairedR[r]=+l);
+   body=`<div class="assoc"><div class="col"><h4>Conceitos — toque em um</h4>${q.pairs.map((pr,i)=>`<button class="as ${T.selL===i?'sel':''} ${T.map[i]!=null?'pr':''}" data-act="as-l" data-i="${i}"><span class="bd">${i+1}</span>${esc(pr[0])}</button>`).join('')}</div><div class="col"><h4>Definições — depois toque na correspondente</h4>${T.order.map(j=>`<button class="as ${pairedR[j]!=null?'pr':''}" data-act="as-r" data-j="${j}"><span class="bd">${pairedR[j]!=null?pairedR[j]+1:'·'}</span>${esc(q.pairs[j][1])}</button>`).join('')}</div></div><div class="row" style="margin-top:16px"><button class="btn yel big" data-act="as-ok" ${Object.keys(T.map).length===q.pairs.length?'':'disabled'}>Confirmar associações</button><span class="mut small">${Object.keys(T.map).length} de ${q.pairs.length} ligados</span></div>`}
+  else body=`<div class="arev">${q.pairs.map((pr,i)=>{const ch=fb.map[i],ok=ch===i;return `<div class="${ok?'':'x'}"><b>${esc(pr[0])}</b> → ${ch!=null?esc(q.pairs[ch][1]):'sem resposta'} ${ok?'✓':`<br><span class="mut small">Correto: ${esc(pr[1])}</span>`}</div>`}).join('')}</div>`}
+ else{const opts=q.mode==='vf'?['Verdadeiro','Falso']:q.opts;body=`<div class="opts ${q.mode==='vf'?'vf':''}">${opts.map((o,i)=>`<button class="opt ${rev&&i===q.ans?'ok':''} ${rev&&i===fb.chosen&&!fb.ok?'bad':''}" data-act="opt" data-i="${i}" ${rev?'disabled':''}>${q.mode==='vf'?'':`<span class="l">${'ABCD'[i]}</span>`}<span>${esc(o)}</span></button>`).join('')}</div>`}
+ let fbH='';if(rev){const last=fb.qi+1>=c.qs.length,ok=fb.ok;fbH=`<div class="fb ${ok?'ok':'bad'}" role="status"><div class="fbh disp">${fb.timeout?'Tempo esgotado!':ok?'Acertou!':'Não foi dessa vez'}</div>${ok?`<span class="float">+${fb.base+fb.bonus}</span>`:''}${fb.bonus?`<p><span class="pill y">3 acertos seguidos: +50 de bônus!</span></p>`:''}${!ok&&q.mode!=='assoc'?`<p>Resposta correta: <b>${esc((q.mode==='vf'?['Verdadeiro','Falso']:q.opts)[q.ans])}</b></p>`:''}${c.showExp&&q.exp?`<p><b>Explicação:</b> ${esc(q.exp)}</p>`:''}<button class="btn yel big" data-act="next" style="margin-top:8px">${last?'Ver meu resultado':'Próxima pergunta'}</button></div>`}
+ const tm=!rev&&T.total?`<div class="tm"><div class="timer ${T.left<5000?'low':''}"><i id="tbar" style="width:${Math.max(0,T.left/T.total*100)}%"></i></div><span class="tsec" id="tsec">${Math.max(0,Math.ceil(T.left/1000))} s</span></div>`:'';
+ return `<article class="card qcard"><div class="row between"><span class="mut small">Pergunta ${n} de ${c.qs.length}</span><div class="row" style="gap:6px"><span class="pill">${esc(MODES[q.mode].n)}</span><span class="pill ${q.diff==='dificil'?'r':q.diff==='medio'?'y':'g'}">${esc(DIFF[q.diff]||'')}</span><span class="pill y">${+q.pts} pts</span></div></div>${tm}${q.img&&String(q.img).startsWith('data:image/')?`<img class="qimg" src="${q.img}" alt="Imagem da pergunta">`:''}<p class="qtext">${esc(q.text)}</p>${body}${fbH}</article>`}
+function answer(ok,info={}){if(fb||!T)return;stopTick();const c=comp(me.code),p=myP();if(!c||c.status!=='ativa'||!p||p.idx!==T.qi){renderPlay();return}
+ const q=c.qs[p.idx],base=ok?(+q.pts||MODES[q.mode].pts):0,streak=ok?(p.streak||0)+1:0,bonus=ok&&streak%3===0?50:0,ms=Math.round(T.used);
+ p.score+=base+bonus;p.correct+=ok?1:0;p.streak=streak;p.time+=ok?ms:0;p.ans.push({qid:q.id,ok,pts:base+bonus,ms});p.idx++;p.seen=Date.now();savePl(p);
+ fb={qi:T.qi,ok,base,bonus,...info};T=null;renderPlay()}
+function doneHTML(c,p){const r=rank(players(c.code)),pos=r.findIndex(x=>x.pid===p.pid)+1;return `<div class="card qcard center"><h2>Você completou todas as perguntas!</h2><div class="grid3" style="margin:20px 0"><div class="stat"><b>${p.score}</b><span>pontos</span></div><div class="stat"><b>${p.correct}/${c.qs.length}</b><span>acertos</span></div><div class="stat"><b>${pos}º</b><span>posição agora</span></div></div><p class="mut pulse">Aguarde o professor encerrar para ver o pódio.</p></div><div class="card qcard"><h3 style="margin-bottom:12px">Ranking ao vivo</h3>${rankRows(r,{me:p.pid,max:10})}</div>`}
+function endHTML(c,p){const ps=players(c.code),r=rank(ps),pos=r.findIndex(x=>x.pid===p.pid)+1;return `<div class="card qcard center"><h2>Fim da competição!</h2>${podiumHTML(r)}<p style="font-size:19px;margin-top:16px">Sua colocação: <b style="color:var(--yel)">${pos}º lugar</b> com <b>${p.score} pontos</b> e ${p.correct} acerto${p.correct===1?'':'s'}.</p>${c.mode==='equipes'?`<h3 style="margin-top:24px">Pódio das equipes</h3>${podiumHTML(teamRank(c,ps),'eq')}`:''}</div><div class="card qcard"><h3 style="margin-bottom:12px">Classificação geral</h3>${rankRows(r,{me:p.pid})}</div>`}
+
+/* ---------- comemoração ---------- */
+const fired=new Set();
+function celebrate(){const key=view==='play'?'a:'+me?.code:'p:'+pcode;const c=comp(view==='play'?me?.code:pcode);if(!c||c.status!=='encerrada'||fired.has(key))return;fired.add(key);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cv=$('#fx'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;const cols=['#facc15','#3b82f6','#7c3aed','#a78bfa','#60a5fa','#fde68a'];
+ const P=Array.from({length:160},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.6,vx:(Math.random()-.5)*3,vy:2+Math.random()*3,r:4+Math.random()*5,a:Math.random()*6,va:(Math.random()-.5)*.3,c:cols[Math.floor(Math.random()*cols.length)]}));
+ const t0=performance.now();(function f(t){x.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()});if(t-t0<4500)requestAnimationFrame(f);else x.clearRect(0,0,cv.width,cv.height)})(t0)}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+ if(e.target===$('#modal'))return;
+ switch(a){
+ case'home':show('home');break;
+ case'go-prof':goProf();break;
+ case'go-aluno':goJoin();break;
+ case'rules':rulesModal();break;
+ case'modal-close':closeModal();break;
+ case'yes':{const f=onYes;closeModal();f&&f();break}
+ case'logout':SS.del('auth');show('home');break;
+ case'ptab':renderProf(b.dataset.tab);break;
+ case'painel':rtab='ind';renderProf('painel',b.dataset.code);break;
+ case'del-comp':ask('Excluir esta competição?',()=>{const k=b.dataset.code;S.keys('arena:p:'+k+':').forEach(x=>S.del(x));S.del('arena:c:'+k);renderProf('comps');toast('Competição excluída.')},'Excluir','Os resultados dos participantes também serão apagados.');break;
+ case'gen-code':$('#n-code').value=newCode();break;
+ case'c-start':case'c-pause':case'c-resume':{const c=comp(pcode);if(!c)break;c.status=a==='c-pause'?'pausada':'ativa';if(a==='c-start')c.started=Date.now();saveComp(c);$('#profBody').innerHTML=painelHTML(pcode);toast(a==='c-start'?'Competição iniciada! Os alunos já podem responder.':a==='c-pause'?'Competição pausada.':'Competição retomada.');break}
+ case'c-end':ask('Encerrar a competição agora?',()=>{const c=comp(pcode);c.status='encerrada';c.ended=Date.now();saveComp(c);$('#profBody').innerHTML=painelHTML(pcode);celebrate()},'Encerrar','Os alunos verão o pódio e não poderão mais responder.');break;
+ case'c-podium':{const c=comp(pcode),ps=players(pcode);fired.delete('p:'+pcode);openModal(`<h2 class="center">${esc(c.name)}</h2>${podiumHTML(rank(ps))}${c.mode==='equipes'?`<h3 class="center" style="margin-top:20px">Equipes</h3>${podiumHTML(teamRank(c,ps),'eq')}`:''}${summaryHTML(c,ps)}<div class="row" style="justify-content:center;margin-top:20px"><button class="btn pri" data-act="modal-close">Fechar</button></div>`);celebrate();break}
+ case'rtab':rtab=b.dataset.r;prevPos={};$('#profBody').innerHTML=painelHTML(pcode);break;
+ case'q-new':openEditor(null,b.dataset.from);break;
+ case'q-edit':openEditor(qsAll().find(q=>q.id===b.dataset.id));break;
+ case'q-del':ask('Excluir esta pergunta do banco?',()=>{saveQs(qsAll().filter(q=>q.id!==b.dataset.id));renderBank();toast('Pergunta excluída.')},'Excluir','Competições já criadas mantêm a cópia delas.');break;
+ case'img-rm':edImg='';$('#qe-img').value='';imgPrev();break;
+ case'bk-export':$('#bk').value=JSON.stringify(qsAll());toast('Backup gerado. Copie e guarde o texto.');break;
+ case'bk-copy':{const v=$('#bk').value;if(!v){toast('Gere o backup primeiro.');break}navigator.clipboard?.writeText(v).then(()=>toast('Copiado!'),()=>{$('#bk').select();toast('Selecione e copie com Ctrl + C.')});break}
+ case'bk-import':{try{const arr=JSON.parse($('#bk').value);if(!Array.isArray(arr))throw 0;const ok=arr.filter(q=>q&&q.id&&MODES[q.mode]&&typeof q.text==='string');const all=qsAll();ok.forEach(q=>{const i=all.findIndex(x=>x.id===q.id);i>=0?all[i]=q:all.push(q)});saveQs(all);toast(`${ok.length} pergunta(s) importada(s).`)}catch(err){toast('Texto inválido. Cole um backup gerado aqui.')}break}
+ case'bk-seed':{const all=qsAll();let n=0;SEED.forEach(s=>{if(!all.some(q=>q.id===s.id)){all.push(JSON.parse(JSON.stringify(s)));n++}});saveQs(all);toast(n?`${n} pergunta(s) de exemplo restaurada(s).`:'Todos os exemplos já estão no banco.');break}
+ case'av':selAv=+b.dataset.i;$$('#j-av .avbtn').forEach((x,i)=>x.classList.toggle('on',i===selAv));break;
+ case'leave':ask('Sair da partida?',()=>{SS.del('me');me=null;fb=null;T=null;show('home')},'Sair','Seus pontos ficam salvos. Para voltar, entre de novo com o mesmo nome e turma.');break;
+ case'opt':{if(fb||!T)break;const c=comp(me.code),q=c.qs[T.qi],i=+b.dataset.i;answer(i===q.ans,{chosen:i});break}
+ case'as-l':{const i=+b.dataset.i;if(T.map[i]!=null){delete T.map[i];T.selL=i}else T.selL=T.selL===i?null:i;$('#stage').innerHTML=questionHTML(comp(me.code),comp(me.code).qs[T.qi]);break}
+ case'as-r':{if(T.selL==null){toast('Primeiro toque em um conceito da esquerda.');break}const j=+b.dataset.j;Object.keys(T.map).forEach(k=>{if(T.map[k]===j)delete T.map[k]});T.map[T.selL]=j;T.selL=null;$('#stage').innerHTML=questionHTML(comp(me.code),comp(me.code).qs[T.qi]);break}
+ case'as-ok':{const c=comp(me.code),q=c.qs[T.qi];answer(q.pairs.every((_,i)=>T.map[i]===i),{map:{...T.map}});break}
+ case'next':fb=null;renderPlay();break;
+ }});
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').classList.contains('on'))closeModal();
+ if(view==='play'&&!fb&&T&&!$('#modal').classList.contains('on')&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')){const k=e.key.toLowerCase(),m={'1':0,'2':1,'3':2,'4':3,a:0,b:1,c:2,d:3}[k];if(m!=null){const btn=$$('.opt')[m];btn&&!btn.disabled&&btn.click()}}});
+$('#fCode').addEventListener('submit',e=>{e.preventDefault();goJoin($('#homeCode').value.trim())});
+$('#fLogin').addEventListener('submit',e=>{e.preventDefault();if($('#pw').value===settings().pass){SS.set('auth',1);renderProf('comps')}else $('#l-err').textContent='Senha incorreta.'});
+$('#fJoin').addEventListener('submit',e=>{e.preventDefault();joinSubmit()});
+$('#j-code').addEventListener('input',lookupJoin);
+document.addEventListener('submit',e=>{if(e.target.id==='fPass'){e.preventDefault();const s=settings();if($('#cp-old').value!==s.pass)return $('#cp-err').textContent='Senha atual incorreta.';const n=$('#cp-new').value;if(n.length<4)return $('#cp-err').textContent='Use pelo menos 4 caracteres.';S.set('arena:s',{pass:n,custom:true});$('#cp-err').textContent='';e.target.reset();toast('Senha alterada.')}});
+document.addEventListener('input',e=>{if(e.target.closest('#profBody')&&/^f-/.test(e.target.id))renderBank()});
+
+/* ---------- atualização ao vivo ---------- */
+let rq=null;
+function refresh(){clearTimeout(rq);rq=setTimeout(doRefresh,120)}
+function doRefresh(){if($('#modal').classList.contains('on'))return;
+ if(view==='prof'&&ptab==='painel'){const y=scrollY;$('#profBody').innerHTML=painelHTML(pcode);scrollTo(0,y)}
+ else if(view==='prof'&&ptab==='comps')$('#profBody').innerHTML=compsHTML();
+ else if(view==='join')lookupJoin();
+ else if(view==='play'&&me){const c=comp(me.code),p=myP();if(!c||!p||c.status!==lastSt){renderPlay();return}$('#hud').innerHTML=hudHTML(c,p);if(c.status==='aguardando')$('#stage').innerHTML=lobbyHTML(c,p);else if(c.status==='ativa'&&!fb&&p.idx>=c.qs.length)$('#stage').innerHTML=doneHTML(c,p);else if(c.status==='encerrada')$('#stage').innerHTML=endHTML(c,p)}}
+if(bc)bc.onmessage=refresh;
+addEventListener('storage',refresh);
+setInterval(()=>{if(view==='play'&&me){const p=myP();if(p){p.seen=Date.now();savePl(p)}}else if(view==='prof'&&ptab==='painel')refresh()},5000);
+setInterval(()=>{if(view==='play'&&me){const c=comp(me.code);if(c&&c.status!==lastSt)renderPlay()}},1500);
+
+/* início */
+qsAll();
+if(me&&comp(me.code)&&myP()){show('play');renderPlay()}else{SS.del('me');me=null;topRight()}
+}
+</script>
+</body>
+</html>
