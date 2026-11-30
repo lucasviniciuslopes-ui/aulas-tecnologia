@@ -181,6 +181,8 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .optrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;margin-bottom:8px}
 .optrow input[type=radio]{width:22px;height:22px;min-height:0;accent-color:var(--ok)}
 .pairrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px;margin-bottom:8px}
+.back{text-decoration:none;white-space:nowrap}.back .bs{display:none}
+@media(max-width:560px){.brand{font-size:0;gap:0}.back .bl{display:none}.back .bs{display:inline}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -190,6 +192,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
   <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><path d="M20 2 36 11v18L20 38 4 29V11Z" fill="url(#hg)"/><path d="M22 8 13 22h6l-2 10 10-15h-6Z" fill="#facc15"/></svg>
   Arena do Conhecimento</button>
  <span class="sp"></span>
+ <a class="btn sm ghost back" href="../" aria-label="Voltar para o site do Professor Lucas Vinicius">← <span class="bl">Voltar ao site</span><span class="bs">Site</span></a>
  <div id="topR" class="row"></div>
 </div></header>
 
